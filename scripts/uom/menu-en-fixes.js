@@ -1,0 +1,40 @@
+// Dishes machine translation gets wrong, by their Greek name as it is in the PDF.
+// These win over what the translator says. The menu repeats week to week, so
+// when a dish reads oddly in English, add it here once.
+
+export default {
+  "Ψωμί και φρυγανιές, βούτυρο, μέλι και μαρμελάδα, τυρί φέτα ή κασέρι ή αλλαντικά, γάλα ή χυμός φρούτου":
+    "Bread & rusks, butter, honey & jam, feta or kasseri cheese or cold cuts, milk or fruit juice",
+  "Χοιρινή τηγανιά με φρέσκα μυρωδικά": "Pork stir-fry with fresh herbs",
+  "Κοτόπουλο τηγανιά": "Chicken stir-fry",
+  "Μπιφτεκάκια μόσχου με σάλτσα ντομάτας και βασιλικό": "Beef patties with tomato sauce & basil",
+  "Κεφτεδάκια κοτόπουλο με δύοσμο": "Chicken meatballs with mint",
+  "Σπαν/τυρόπιτα χωριάτικη": "Country spinach & cheese pie",
+  "Στραπατσάδα": "Strapatsada (eggs with tomato)",
+  "Κοντοσούβλι κοτόπουλο": "Chicken kontosouvli (spit roast)",
+  "Χοιρινό Κοντοσούβλι": "Pork kontosouvli (spit roast)",
+  "Χοιρινές μπουκίτσες με σως μπάρμπεκιου": "Pork bites with barbecue sauce",
+  "Σουτζουκάκια μοσχαρίσια": "Beef soutzoukakia (spiced meatballs in tomato sauce)",
+  "Σουτζουκάκια σμυρναίικα με κύμινο": "Smyrna-style soutzoukakia with cumin",
+  "Ρύζι-Πουρές Πατάτας": "Rice, mashed potatoes",
+  "Λαχανόρυζο": "Cabbage with rice",
+  "Μπριάμ": "Briam (roasted vegetables)",
+  "Τυρί φέτα": "Feta cheese",
+  "Φασολάδα Παραδοσιακή": "Traditional bean soup",
+  "Ρεβυθάδα λεμονάτη": "Chickpea soup with lemon",
+  "Φακόρυζο με τομάτα και φρέσκο κρεμμυδάκι": "Lentils & rice with tomato & spring onion",
+  "Παστίτσιο": "Pastitsio",
+  "Πρασσόρυζο": "Leeks with rice",
+  "Κριθαράκι Πατάτες φούρνου": "Orzo, baked potatoes",
+  "Πατάτες γιαχνί": "Potatoes stewed in tomato sauce",
+  "Φέτες γαλέου φούρνου με σως μουστάρδας": "Baked dogfish with mustard sauce",
+  "Κριθαρώτο θαλασσινών": "Seafood orzotto",
+  "Χοιρινό ψητό λεμονάτο": "Roast pork with lemon",
+  "Ρύζι Πατάτες φούρνου": "Rice, baked potatoes",
+  "Πίτσα χωριάτικη": "Greek-style pizza",
+  "Χοιρινό κατσαρόλας": "Pork casserole",
+  "Κολοκυθοκεφτέδες": "Zucchini fritters",
+  "Κους Κους Πατάτες φούρνου": "Couscous, baked potatoes",
+  "Λουκάνικο χωριάτικο ψητό": "Grilled country sausage",
+  "Γιουβαρλάκια σούπα": "Giouvarlakia (meatball soup)",
+};
