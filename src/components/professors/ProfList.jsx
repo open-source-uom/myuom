@@ -51,6 +51,7 @@ import {
   useProfessors,
   useScrollToTopOnLoad,
   useSecretary,
+  useSecretariat,
 } from "../../hooks";
 import i18n from "../../i18n.js";
 import ProfComponent from "./ProfCard.jsx";
@@ -86,6 +87,7 @@ export default function ProfList() {
   const { depName, depCode } = useDepName();
   const [searchTerm, setSearchTerm] = useState("");
   const secretary = useSecretary(depName);
+  const secretariat = useSecretariat(depCode);
   const profArray = useProfessors(depCode);
   const { loading, failed } = useUomData("staff");
   const filteredArray = searchProfessorsOfDepartment(searchTerm, profArray);
@@ -98,7 +100,7 @@ export default function ProfList() {
   return (
     <VStack>
       {/* <input type="text" onChange={onTextChangeHandler} /> */}
-      <SecrCard data={secretary} key={secretary.tel} />
+      <SecrCard data={secretary} lines={secretariat?.lines} key={secretary.tel} />
       <InputGroup w="100%" mb="1rem">
         <InputLeftElement
           pointerEvents="none"

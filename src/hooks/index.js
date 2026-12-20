@@ -14,6 +14,7 @@ import { useAnnouncementLink } from './useAnnouncementLink';
 import { useScheduleData } from './useScheduleData';
 import { useDepartments } from './useDepartments';
 import { useMapData } from './useMapData';
+import { useSecretariat } from './useSecretariat';
 export {
     useGuidesMdData,
     useScrollToTopOnLoad,
@@ -30,5 +31,6 @@ export {
     useAnnouncementLink,
     useScheduleData,
     useDepartments,
-    useMapData
+    useMapData,
+    useSecretariat
 }
