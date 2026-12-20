@@ -45,7 +45,7 @@ import {
   VStack,
   useColorModeValue,
 } from "@chakra-ui/react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import {
   useDepName,
   useProfessors,
@@ -54,6 +54,8 @@ import {
 } from "../../hooks";
 import i18n from "../../i18n.js";
 import ProfComponent from "./ProfCard.jsx";
+import DataState from "../DataState.jsx";
+import { useUomData } from "../../hooks/useUomData";
 import SecrCard from "./SecrCard.jsx";
 
 const formatString = (string) =>
@@ -81,11 +83,18 @@ function searchProfessorsOfDepartment(searchTerm, profArray) {
 }
 export default function ProfList() {
   useScrollToTopOnLoad();
-  const { depName } = useDepName();
+  const { depName, depCode } = useDepName();
   const [searchTerm, setSearchTerm] = useState("");
   const secretary = useSecretary(depName);
-  const profArray = useProfessors(depName);
+  const profArray = useProfessors(depCode);
+  const { loading, failed } = useUomData("staff");
   const filteredArray = searchProfessorsOfDepartment(searchTerm, profArray);
+  const byRank = [];
+  for (const prof of filteredArray) {
+    const group = byRank.find((g) => g.rank === prof.rank);
+    if (group) group.profs.push(prof);
+    else byRank.push({ rank: prof.rank, profs: [prof] });
+  }
   return (
     <VStack>
       {/* <input type="text" onChange={onTextChangeHandler} /> */}
@@ -108,9 +117,23 @@ export default function ProfList() {
         />
       </InputGroup>
 
-      {filteredArray.length ? (
-        filteredArray.map((prof) => (
-          <ProfComponent prof={prof} key={`${prof.email}-${prof.tel}`} />
+      <DataState loading={loading} failed={failed} />
+      {loading || failed ? null : filteredArray.length ? (
+        byRank.map(({ rank, profs }) => (
+          <Fragment key={rank}>
+            <Text
+              alignSelf="start"
+              fontFamily="Syne"
+              fontWeight="bold"
+              fontSize={{ sm: 18, md: 20, lg: 22 }}
+              pt="0.5rem"
+            >
+              {rank}
+            </Text>
+            {profs.map((prof) => (
+              <ProfComponent prof={prof} key={`${prof.email}-${prof.tel}`} />
+            ))}
+          </Fragment>
         ))
       ) : (
         <Text as="h1" fontFamily="Syne">

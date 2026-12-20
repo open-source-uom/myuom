@@ -61,9 +61,12 @@ import {
 import { useTranslation } from 'react-i18next';
 // import { EmailIcon } from "@chakra-ui/icons";
 
+const NO_PHOTO = "https://www.uom.gr/site/images/personphoto-1.jpg";
+
 export default function ProfCard({ prof }) {
   const {t, i18n} = useTranslation();
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const modalBg = useColorModeValue("#f3f3f3", "black");
   return (
     <Box
       w="100%"
@@ -93,7 +96,8 @@ export default function ProfCard({ prof }) {
             gap={3}
           >
             <Image
-              src={prof.imgUrl}
+              src={prof.imgUrl ?? NO_PHOTO}
+              fallbackSrc={NO_PHOTO}
               width="60px"
               height="60px"
               borderRadius="full"
@@ -108,19 +112,21 @@ export default function ProfCard({ prof }) {
               fontSize={{ sm: 14, md: 16, lg: 18 }}
               textTransform={"capitalize"}
             >
-              {t(prof.fname)} {t(prof.lname)}
+              {prof.fname} {prof.lname}
             </Text>
             <AccordionIcon />
           </AccordionButton>
         </Flex>
         <AccordionPanel bgColor="transparent" pb={5} textAlign="center">
           <Flex direction="column" alignItems="start" fontFamily="Syne">
-            <Text as="span" fontWeight="bold">
-              {t("title")}&nbsp;
-              <Text fontWeight="normal" as="span">
-                {t(prof.title)}
+            {prof.roles.length > 0 && (
+              <Text as="span" fontWeight="bold">
+                {t("title")}&nbsp;
+                <Text fontWeight="normal" as="span">
+                  {prof.roles.join(", ")}
+                </Text>
               </Text>
-            </Text>
+            )}
 
             <Text as="span" fontWeight="bold">
             {i18n.t("tilefono")}&nbsp;
@@ -136,37 +142,41 @@ export default function ProfCard({ prof }) {
               </Text>
             </Text>
 
-            <Text
-              onClick={onOpen}
-              fontWeight="bold"
-              _hover={{ cursor: "pointer" }}
-              as="span"
-            >
-              {t("ktirio")}:&nbsp;
-              <Text fontWeight="normal" as="span">
-                {prof.building}
-              </Text>
-            </Text>
-            <Modal isOpen={isOpen} onClose={onClose} size={"xl"}>
-              <ModalOverlay backdropFilter="blur(10px)" />
-              <ModalContent
-                bgColor={useColorModeValue("#f3f3f3", "black")}
-                width={{ md: "500px", base: "300px" }}
-                height={{ md: "500px", base: "300px" }}
-              >
-                <ModalHeader>{i18n.t("mprostiniOpsi")}</ModalHeader>
-                <ModalCloseButton />
-                <ModalBody>
-                  <Image src="https://www.uom.gr/site/images/katopseis/exot_mprostini.jpg" />
-                </ModalBody>
-              </ModalContent>
-            </Modal>
-            <Text as="span" fontWeight="bold">
-            {t("grafeio")}&nbsp;
-              <Text fontWeight="normal" as="span">
-                {prof.office}
-              </Text>
-            </Text>
+            {prof.building && (
+              <>
+                <Text
+                  onClick={onOpen}
+                  fontWeight="bold"
+                  _hover={{ cursor: "pointer" }}
+                  as="span"
+                >
+                  {t("ktirio")}:&nbsp;
+                  <Text fontWeight="normal" as="span">
+                    {prof.building}
+                  </Text>
+                </Text>
+                <Modal isOpen={isOpen} onClose={onClose} size={"xl"}>
+                  <ModalOverlay backdropFilter="blur(10px)" />
+                  <ModalContent
+                    bgColor={modalBg}
+                    width={{ md: "500px", base: "300px" }}
+                    height={{ md: "500px", base: "300px" }}
+                  >
+                    <ModalHeader>{i18n.t("mprostiniOpsi")}</ModalHeader>
+                    <ModalCloseButton />
+                    <ModalBody>
+                      <Image src="https://www.uom.gr/site/images/katopseis/exot_mprostini.jpg" />
+                    </ModalBody>
+                  </ModalContent>
+                </Modal>
+                <Text as="span" fontWeight="bold">
+                {t("grafeio")}&nbsp;
+                  <Text fontWeight="normal" as="span">
+                    {prof.office}
+                  </Text>
+                </Text>
+              </>
+            )}
             <Flex
               direction="row"
               alignItems="center"
