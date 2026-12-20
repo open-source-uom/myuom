@@ -41,6 +41,7 @@ import i18n from "../i18n";
 import { TimeIcon, PhoneIcon } from "@chakra-ui/icons";
 import { useState } from "react";
 import { LIBRARY_OPENING_HOURS, LIBRARY_PHONE_LIST } from "../assets/data/Library";
+import LibraryNotices from "../components/library/LibraryNotices";
 export default function LibraryPage() {
   const [isExamPeriod, setisExamPeriod] = useState(false);
   const currentPeriod = isExamPeriod ? "InExams" : "InSemester";
@@ -207,6 +208,9 @@ export default function LibraryPage() {
             </Flex>
           </Flex>
         </Box>
+      </Flex>
+      <Flex w="100%" maxW="900px" paddingX={{ sm: "2", base: "4", md: "8" }} my={4}>
+        <LibraryNotices />
       </Flex>
       <Button
         color={useColorModeValue("#0050e0", "#f3f3f3")}
