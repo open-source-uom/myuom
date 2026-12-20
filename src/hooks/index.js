@@ -10,11 +10,11 @@ import { useSecretary } from './useSecretary';
 import { useGraduationLink } from './useGraduationLink';
 import { useFAQData } from './useFAQData';
 import { useSocialMediaURLs } from './useSocialMediaURLs';
-import { useAnnouncementLink } from './useAnnouncementLink';
 import { useScheduleData } from './useScheduleData';
 import { useDepartments } from './useDepartments';
 import { useMapData } from './useMapData';
 import { useSecretariat } from './useSecretariat';
+import { useNews } from './useNews';
 export {
     useGuidesMdData,
     useScrollToTopOnLoad,
@@ -28,9 +28,9 @@ export {
     useGraduationLink,
     useFAQData,
     useSocialMediaURLs,
-    useAnnouncementLink,
     useScheduleData,
     useDepartments,
     useMapData,
-    useSecretariat
+    useSecretariat,
+    useNews
 }

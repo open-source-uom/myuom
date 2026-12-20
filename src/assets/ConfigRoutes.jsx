@@ -214,7 +214,7 @@ export const Categories = [
     iconSVG: <DepAnnounceIcon />,
     route: "/announcements",
     span: 1,
-    isExternal: true,
+    isExternal: false,
     requireSelection: true,
     position: 13,
     hide: false,
