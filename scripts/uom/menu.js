@@ -193,7 +193,7 @@ export async function parseMenuPdf(bytes) {
 // null when the page still has the PDF we read last time
 export async function scrapeMenu(knownPdf) {
   const html = await getHtml(MENU_PAGE);
-  const main = parse(html).querySelector("main");
+  const main = parse(html).querySelector("main") ?? parse(html);
   const link = main
     ?.querySelectorAll("a")
     .map((a) => a.getAttribute("href") ?? "")

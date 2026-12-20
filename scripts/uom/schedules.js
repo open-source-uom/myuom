@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { parse } from "node-html-parser";
 import { absolute, getFile, getHtml } from "./fetch.js";
-import { clean, pickLink } from "./departments.js";
+import { clean, contentOf, pickLink } from "./departments.js";
 
 export const FILES_DIR = "files/schedules";
 const KEEP = 4;
@@ -44,7 +44,7 @@ const fileTitle = (url) =>
     .replace(/_/g, " ");
 
 export function findDocuments(html, pageUrl) {
-  const content = parse(html).querySelector("main .cell-sm-8") ?? parse(html).querySelector("main");
+  const content = contentOf(parse(html));
   const seen = new Set();
   const docs = [];
   for (const a of content.querySelectorAll("a")) {

@@ -4,14 +4,14 @@
 
 import { parse } from "node-html-parser";
 import { absolute, getHtml } from "./fetch.js";
-import { clean } from "./departments.js";
+import { clean, contentOf } from "./departments.js";
 
 // "2026-12-18 12:46:59" as it's written under each post
 const postedAt = (text) => text.match(/\d{4}-\d\d-\d\d \d\d:\d\d:\d\d/)?.[0].replace(" ", "T") ?? null;
 
 export function parseNewsList(html, pageUrl) {
   return parse(html)
-    .querySelectorAll("main article.post-news")
+    .querySelectorAll("article.post-news")
     .map((article) => {
       const link = article.querySelector("h6 a, h5 a, h4 a");
       if (!link) return null;
@@ -30,7 +30,7 @@ export function parseNewsList(html, pageUrl) {
 // Files stay on uom.gr, they're only linked
 export function postFromHtml(html, url) {
   const root = parse(html);
-  const content = root.querySelector("main .cell-md-8") ?? root.querySelector("main .cell-sm-8") ?? root.querySelector("main");
+  const content = contentOf(root);
   const body = content.querySelector(".ve") ?? content;
   const title = clean(content.querySelector("h2")?.text ?? "");
 

@@ -4,7 +4,7 @@
 
 import { parse } from "node-html-parser";
 import { BASE, absolute, getHtml } from "./fetch.js";
-import { clean } from "./departments.js";
+import { clean, contentOf } from "./departments.js";
 
 export const CLUBS_PAGE = `${BASE}/foithtika`;
 
@@ -30,9 +30,7 @@ export const isUomPage = (url) => new URL(url).hostname === "www.uom.gr";
 
 export async function readClubPage(url) {
   const root = parse(await getHtml(url));
-  // A few pages have markup the parser can't find <main> in, the column is enough
-  const content =
-    root.querySelector("main .cell-sm-8") ?? root.querySelector("main") ?? root.querySelector(".cell-sm-8") ?? root;
+  const content = contentOf(root);
 
   // Some pages write in <p>, others in lines with <br>, so go by the text's lines.
   // Lines that are just a link or an email are shown as buttons instead

@@ -6,7 +6,7 @@
 
 import { parse } from "node-html-parser";
 import { getHtml } from "./fetch.js";
-import { clean, pickLink } from "./departments.js";
+import { clean, contentOf, pickLink } from "./departments.js";
 
 // Former, emeritus & honorary members are listed too, the app only wants who teaches now
 const NOT_ACTIVE = /ομότιμ|επίτιμ|διατελέσ|αφυπηρετ|emerit|honorary|former|retired/i;
@@ -38,7 +38,7 @@ const biggerPhoto = (src) =>
 export function parseStaffPage(html) {
   const groups = [];
   const people = [];
-  for (const table of parse(html).querySelectorAll("main table")) {
+  for (const table of contentOf(parse(html)).querySelectorAll("table")) {
     const group = clean(table.querySelector("th")?.text ?? "");
     groups.push(group);
     if (!group || NOT_ACTIVE.test(group)) continue;

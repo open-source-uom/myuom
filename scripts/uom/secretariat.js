@@ -4,7 +4,7 @@
 
 import { parse } from "node-html-parser";
 import { getHtml } from "./fetch.js";
-import { clean, pickLink } from "./departments.js";
+import { clean, contentOf, pickLink } from "./departments.js";
 
 // uom.gr writes emails as "daisecr <icon> uom.edu.gr" so bots can't read them
 const joinEmails = (line) => line.replace(/\b([a-z0-9._-]+)\s+((?:[a-z0-9-]+\.)*uom\.(?:edu\.)?gr)\b/gi, "$1@$2");
@@ -14,7 +14,7 @@ export async function scrapeSecretariat(dep) {
   if (!page) throw new Error(`secretariat: no secretariat page linked on /${dep.code}`);
 
   const root = parse(await getHtml(page));
-  const content = root.querySelector("main .cell-sm-8") ?? root.querySelector("main .cell-md-8") ?? root.querySelector("main");
+  const content = contentOf(root);
   const title = clean(content.querySelector("h2")?.text ?? "");
   const lines = content.structuredText
     .split("\n")

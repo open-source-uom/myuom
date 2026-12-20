@@ -6,6 +6,17 @@ export const DEPARTMENTS = ["dai", "eco", "ba", "fin", "ies", "bso", "msa", "esp
 
 export const clean = (s) => s.replace(/\s+/g, " ").trim();
 
+// The page's content column. On some pages (news posts, a few clubs) the
+// header's markup throws the parser off and <main> disappears, so if it
+// isn't there we go by the column's class alone
+export const contentOf = (root) =>
+  root.querySelector("main .cell-md-8") ??
+  root.querySelector("main .cell-sm-8") ??
+  root.querySelector(".cell-md-8") ??
+  root.querySelector(".cell-sm-8") ??
+  root.querySelector("main") ??
+  root;
+
 // Every department page has its own menu on the side, that's where the staff
 // and schedule pages are linked from. Reading them from there means we follow
 // the department when it moves a page (ba makes a new one every semester).
