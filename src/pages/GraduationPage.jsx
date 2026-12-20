@@ -36,52 +36,56 @@
 
 */
 
-import { Box, Heading, useToast } from "@chakra-ui/react";
-import { useEffect, useRef } from 'react';
-import { useNavigate } from "react-router";
-import { useDepName, useGraduationLink } from '../hooks';
+import { Accordion, Button, Flex, Heading, Text, useColorModeValue } from "@chakra-ui/react";
+import PostCard from "../components/news/PostCard";
+import DataState from "../components/DataState";
+import { useUomData } from "../hooks/useUomData";
+import { useDepName, useGraduation, useScrollToTopOnLoad } from "../hooks";
 import i18n from "../i18n";
 
+// Some departments post about graduation as news, others keep a page about
+// it, scraped from uom.gr (graduation.json)
 export default function GraduationPage() {
-  const { depCode } = useDepName();
-  const toast = useToast();
-  const navigate = useNavigate();
-  const gradLink = useGraduationLink(depCode);
-  const hasOpenedLinkRef = useRef(false);
-
-  useEffect(() => {
-    if (!depCode) {
-      toast({
-        title: i18n.t("error_title"),
-        description: i18n.t("error_description"),
-        status: "error",
-        duration: 5000,
-        isClosable: true,
-        position: "bottom",
-      });
-    }
-    if (gradLink) {
-      window.open(gradLink.link);
-      navigate("/");
-      hasOpenedLinkRef.current = true;
-    }
-
-  }, [depCode, gradLink, navigate, toast]);
+  useScrollToTopOnLoad();
+  const { depCode, depName } = useDepName();
+  const graduation = useGraduation(depCode);
+  const { loading, failed } = useUomData("graduation");
+  const border = useColorModeValue("#0050e0", "#f3f3f3");
 
   return (
-    <Box>
-      {gradLink ? (
-        <Heading textAlign="center" marginTop="50px">
-        {i18n.t("graduation_redirection_message")}
-          <a href={gradLink.link} target="_blank" rel="noreferrer">
-            {gradLink.code}
-          </a>
+    <Flex direction="column" alignItems="center" px={{ sm: "1rem", lg: 0 }}>
+      <Flex direction="column" alignItems="center" gap={3} w={{ sm: "100%", lg: "65%", xl: "60%" }}>
+        <Heading fontFamily="Syne" textAlign="center" mt="1rem" fontSize={{ sm: 22, md: 26, lg: 30 }}>
+          {i18n.t("orkomosies")}
         </Heading>
-      ) : (
-        <Heading textAlign="center" marginTop="50px">
-          {i18n.t("graduation_description")}
-        </Heading>
-      )}
-    </Box>
+        {depName && <Text fontFamily="Syne">{depName}</Text>}
+        {!depCode && <Text fontFamily="Syne">{i18n.t("graduation_description")}</Text>}
+        <DataState loading={loading} failed={failed} />
+        {graduation?.posts.length > 0 && (
+          <Accordion allowToggle w="100%" display="flex" flexDirection="column" gap={3}>
+            {graduation.posts.map((post) => (
+              <PostCard post={post} key={post.id} />
+            ))}
+          </Accordion>
+        )}
+        {graduation?.page && (
+          <Flex direction="column" gap={2} w="100%" fontFamily="Syne" border="2px" borderColor={border} borderRadius="20" p={5}>
+            {graduation.page.title && <Text fontWeight="bold">{graduation.page.title}</Text>}
+            {graduation.page.text.map((line, index) => (
+              <Text key={index}>{line}</Text>
+            ))}
+            {[...graduation.page.files, ...graduation.page.links].length > 0 && (
+              <Flex wrap="wrap" gap={2} pt={2}>
+                {[...graduation.page.files, ...graduation.page.links].map((file) => (
+                  <Button key={file.url} as="a" href={file.url} target="_blank" rel="noreferrer" size="sm" variant="outline" borderColor={border} whiteSpace="normal" height="auto" py={2}>
+                    {file.title}
+                  </Button>
+                ))}
+              </Flex>
+            )}
+          </Flex>
+        )}
+      </Flex>
+    </Flex>
   );
 }

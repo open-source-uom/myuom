@@ -192,7 +192,7 @@ export const Categories = [
     iconSVG: <GraduationIcon />,
     route: "/graduationpage",
     span: 1,
-    isExternal: true,
+    isExternal: false,
     requireSelection: true,
     position: 12,
     hide: false,
