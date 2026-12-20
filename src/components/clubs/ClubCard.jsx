@@ -7,12 +7,12 @@ import {
   Button,
   Flex,
   Image,
+  Avatar,
   Text,
   useColorModeValue,
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 
-const NO_LOGO = "https://www.uom.gr/site/images/logo.png";
 
 const linkName = (url) => {
   const host = new URL(url).hostname.replace(/^www\./, "");
@@ -32,7 +32,15 @@ export default function ClubCard({ club }) {
     <Box w="100%" borderRadius="20" overflow="hidden" border="2px" borderColor={border}>
       <AccordionItem border="none" w="100%">
         <AccordionButton _hover={{ bg: "transparent" }} gap={3} fontFamily="Syne" color={text} textAlign="left">
-          <Image src={club.logo ?? NO_LOGO} fallbackSrc={NO_LOGO} width="60px" height="60px" objectFit="contain" borderRadius="full" bg="white" />
+          <Image
+            src={club.logo ?? undefined}
+            fallback={<Avatar name={club.name} width="60px" height="60px" flexShrink={0} />}
+            width="60px"
+            height="60px"
+            objectFit="contain"
+            borderRadius="full"
+            bg="white"
+          />
           <Text w="100%" fontWeight="bold" fontSize={{ sm: 14, md: 16, lg: 18 }}>
             {club.name}
           </Text>

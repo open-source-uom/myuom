@@ -45,6 +45,7 @@ import {
   Button,
   useDisclosure,
   Image,
+  Avatar,
   Text,
   VStack,
   useColorModeValue,
@@ -60,8 +61,6 @@ import {
 } from "@chakra-ui/react";
 import { useTranslation } from 'react-i18next';
 // import { EmailIcon } from "@chakra-ui/icons";
-
-const NO_PHOTO = "https://www.uom.gr/site/images/personphoto-1.jpg";
 
 export default function ProfCard({ prof }) {
   const {t, i18n} = useTranslation();
@@ -96,8 +95,9 @@ export default function ProfCard({ prof }) {
             gap={3}
           >
             <Image
-              src={prof.imgUrl ?? NO_PHOTO}
-              fallbackSrc={NO_PHOTO}
+              src={prof.imgUrl ?? undefined}
+              // Photos load from uom.gr, when there's none or uom.gr doesn't answer, their initials
+              fallback={<Avatar name={`${prof.fname} ${prof.lname}`} width="60px" height="60px" flexShrink={0} />}
               width="60px"
               height="60px"
               borderRadius="full"
