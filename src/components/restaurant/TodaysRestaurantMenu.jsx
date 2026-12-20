@@ -114,7 +114,8 @@ export default function TodaysMenu() {
     justifyContent="center"
   >
   <MenuTable
-    key={`${isTomorrow ? "tomorrow" : "today"}-${i18n.language}`}
+    key={`${isTomorrow ? "tomorrow" : "today"}-${isLunch ? "lunch" : "dinner"}-${i18n.language}`}
+    isLunch={isLunch}
     title={isTomorrow ? i18n.t("avriano") : i18n.t("simerino")}
     fullMenu={fullMenu}
     isActive={(isTomorrow ? i18n.t("avriano") : i18n.t("simerino"))==="Today's"}
