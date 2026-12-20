@@ -48,7 +48,7 @@ import { motion } from "framer-motion";
 import { useMemo } from "react";
 import { useNavigate } from "react-router";
 import { DiagonalRightArrowIcon, RightArrowIcon } from "../assets/icons";
-import { useDepName, useDepartments, useScheduleData } from "../hooks";
+import { useDepName, useDepartments } from "../hooks";
 import i18n from "../i18n";
 
 export default function MenuBox({ category }) {
@@ -78,19 +78,9 @@ export default function MenuBox({ category }) {
     [isDisabled]
   );
 
-  const scheduleData = useScheduleData(depCode);
   const navigate = useNavigate();
 
   const handleNavigation = () => {
-    if (route === "/semesterschedule" && scheduleData?.semester) {
-      window.open(scheduleData.semester, "_blank");
-      return;
-    }
-    if (route === "/examschedule" && scheduleData?.exam) {
-      window.open(scheduleData.exam, "_blank");
-      return;
-    }
-
     if (i18n.language === 'en' && englishRoute) {
       isExternal
         ? requireSelection

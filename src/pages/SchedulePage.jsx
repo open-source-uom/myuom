@@ -36,42 +36,82 @@
 
 */
 
-import { Box, Heading } from "@chakra-ui/react";
-import { useEffect } from "react";
-import { useNavigate } from "react-router";
-import { useDepName, useScheduleData } from "../hooks";
+import { Button, Flex, Heading, Text, useColorModeValue } from "@chakra-ui/react";
+import { useState } from "react";
+import { useDepName, useScheduleData, useScrollToTopOnLoad } from "../hooks";
+import PdfViewer from "../components/schedule/PdfViewer";
+import DataState from "../components/DataState";
+import { useUomData } from "../hooks/useUomData";
+import i18n from "../i18n";
 
-export default function SchedulePage({ examsProp, semesterProp }) {
-  const { depCode } = useDepName();
-  const navigate = useNavigate();
-  const scheduleData = useScheduleData(depCode);
-  console.log("scheduleData", scheduleData, "depName: ", depCode);
-  const redirectTo = (link) => {
-    window.open(link);
-    navigate("/");
-  };
-
-  useEffect(() => {
-    if (examsProp) {
-      redirectTo(scheduleData.exam);
-    }
-
-    if (semesterProp) {
-      redirectTo(scheduleData.semester);
-    }
-  }, [depCode]);
+function Files({ files }) {
+  const [selected, setSelected] = useState(0);
+  const active = useColorModeValue("#0050e0", "#f3f3f3");
+  const activeText = useColorModeValue("white", "black");
 
   return (
-    <Box>
-      {scheduleData ? (
-        <Heading textAlign="center" marginTop="50px">
-          Γίνεται ανακατεύθυνση...
-        </Heading>
-      ) : (
-        <Heading textAlign="center" marginTop="50px">
-          Παρακαλώ επιλέξτε τμήμα από τις ρυθμίσεις.
-        </Heading>
+    <>
+      {files.length > 1 && (
+        <Flex wrap="wrap" gap={2} w="100%">
+          {files.map((file, index) => (
+            <Button
+              key={file.file}
+              size="sm"
+              whiteSpace="normal"
+              height="auto"
+              py={2}
+              textAlign="left"
+              fontFamily="Syne"
+              border="2px"
+              borderColor={active}
+              bg={index === selected ? active : "transparent"}
+              color={index === selected ? activeText : "inherit"}
+              _hover={{}}
+              onClick={() => setSelected(index)}
+            >
+              {file.title}
+            </Button>
+          ))}
+        </Flex>
       )}
-    </Box>
+      {files.length === 1 && (
+        <Text alignSelf="start" fontFamily="Syne" fontWeight="semibold">
+          {files[0].title}
+        </Text>
+      )}
+      <PdfViewer url={files[selected].file} />
+    </>
+  );
+}
+
+// The schedules are copied from each department's page on uom.gr by the
+// scraper and published with schedules.json, so they open right here
+export default function SchedulePage({ examsProp }) {
+  useScrollToTopOnLoad();
+  const { depCode, depName } = useDepName();
+  const scheduleData = useScheduleData(depCode);
+  const { loading, failed } = useUomData("schedules");
+  const kind = examsProp ? "exam" : "semester";
+  const files = scheduleData?.[kind]?.files ?? [];
+
+  return (
+    <Flex direction="column" alignItems="center" px={{ sm: "1rem", lg: 0 }}>
+      <Flex direction="column" alignItems="center" gap={4} w={{ sm: "100%", lg: "80%", "2xl": "65%" }}>
+        <Heading fontFamily="Syne" textAlign="center" mt="1rem" fontSize={{ sm: 22, md: 26, lg: 30 }}>
+          {i18n.t(examsProp ? "exams_schedule" : "course_schedule")}
+        </Heading>
+        {depName && <Text fontFamily="Syne">{depName}</Text>}
+        <DataState loading={loading} failed={failed} />
+        {loading || failed ? null : !depCode ? (
+          <Text fontFamily="Syne">{i18n.t("error_description")}</Text>
+        ) : files.length ? (
+          <Files files={files} key={`${depCode}-${kind}`} />
+        ) : (
+          <Text fontFamily="Syne" textAlign="center">
+            {i18n.t("no_schedule_yet")}
+          </Text>
+        )}
+      </Flex>
+    </Flex>
   );
 }
