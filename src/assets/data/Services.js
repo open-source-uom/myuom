@@ -50,49 +50,9 @@ export const servicesData = [
     {
         tabName: i18n.t("student_clubs"),
         index: 2,
-        services: [
-            {
-                title: i18n.t("erasmus_student_club"),
-                url: "https://uom.esngreece.gr/",
-                imgUrl: "https://accounts.esn.org/sites/default/files/styles/medium/module/esn_accounts_groups/images/logos/GR/GR-THES-ESN.png?itok=fyU5fSlY",
-            },
-            {
-                title: i18n.t("uom_students_club"),
-                url: "https://www.facebook.com/sfpamak/",
-                imgUrl:
-                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiD8KP64gxKFvyW4kbF-NK5Ao--9oSq9Fziw&usqp=CAU",
-            },
-            {
-                title: "TedxUniversityofMacedonia",
-                url: "https://www.facebook.com/TEDxUniversityofMacedonia",
-                imgUrl:
-                    "https://yt3.googleusercontent.com/ytc/AOPolaSlS3zxQGiE3VqoN39ylXWldVLBujRdFij3z0G8-Q=s900-c-k-c0x00ffffff-no-rj",
-            },
-            {
-                title: "AIESEC",
-                url: "https://www.uom.gr/aiesec",
-                englishUrl: "https://www.uom.gr/en/aiesec-10426",
-                imgUrl:
-                    "https://uploads-ssl.webflow.com/62f0bdedd19c8b20eba9f328/63566cd4cb91f39322013938_OG%20image.png",
-            },
-            {
-                title: "Finance Club",
-                url: "https://www.financeclubuom.org/",
-                imgUrl:
-                    "https://yt3.ggpht.com/ytc/AKedOLQ86pDFLPNZTJulIeWRCJajirV5WYsCiapFivo0=s900-c-k-c0x00ffffff-no-rj",
-            },
-            {
-                title: "Open Source UoM",
-                url: "https://opensource.uom.gr/",
-                imgUrl: "https://opensourceuom.gitlab.io/assets/img/team/avatar.png",
-            },
-            {
-                title: i18n.t("cybersecurity_student_club"),
-                url: "https://csc.uom.gr/",
-                imgUrl:
-                    "https://csc.uom.gr/wp-content/uploads/2024/11/CSC_Logo.png",
-            },
-        ],
+        // Scraped from uom.gr (clubs.json), see ServicesPage
+        isClubs: true,
+        services: [],
     },
     {
         tabName: i18n.t("other_services"),

@@ -1,0 +1,68 @@
+import {
+  AccordionButton,
+  AccordionIcon,
+  AccordionItem,
+  AccordionPanel,
+  Box,
+  Button,
+  Flex,
+  Image,
+  Text,
+  useColorModeValue,
+} from "@chakra-ui/react";
+import { useTranslation } from "react-i18next";
+
+const NO_LOGO = "https://www.uom.gr/site/images/logo.png";
+
+const linkName = (url) => {
+  const host = new URL(url).hostname.replace(/^www\./, "");
+  const known = { "facebook.com": "Facebook", "instagram.com": "Instagram", "linkedin.com": "LinkedIn", "x.com": "X", "twitter.com": "X", "youtube.com": "YouTube", "tiktok.com": "TikTok", "discord.gg": "Discord", "github.com": "GitHub" };
+  return known[host] ?? host;
+};
+
+// What a club does & how to reach it, read from its page on uom.gr
+export default function ClubCard({ club }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language?.startsWith("en") ? "en" : "el";
+  const border = useColorModeValue("#0050e0", "#f3f3f3");
+  const text = useColorModeValue("black", "white");
+  const description = club.description[lang].length ? club.description[lang] : club.description.el;
+
+  return (
+    <Box w="100%" borderRadius="20" overflow="hidden" border="2px" borderColor={border}>
+      <AccordionItem border="none" w="100%">
+        <AccordionButton _hover={{ bg: "transparent" }} gap={3} fontFamily="Syne" color={text} textAlign="left">
+          <Image src={club.logo ?? NO_LOGO} fallbackSrc={NO_LOGO} width="60px" height="60px" objectFit="contain" borderRadius="full" bg="white" />
+          <Text w="100%" fontWeight="bold" fontSize={{ sm: 14, md: 16, lg: 18 }}>
+            {club.name}
+          </Text>
+          <AccordionIcon />
+        </AccordionButton>
+        <AccordionPanel pb={5} fontFamily="Syne">
+          <Flex direction="column" gap={3}>
+            {description.map((paragraph) => (
+              <Text key={paragraph.slice(0, 40)}>{paragraph}</Text>
+            ))}
+            {club.emails.map((email) => (
+              <Text key={email} as="span" fontWeight="bold">
+                {t("email")}&nbsp;
+                <Text as="a" href={`mailto:${email}`} fontWeight="normal">
+                  {email}
+                </Text>
+              </Text>
+            ))}
+            {club.links.length > 0 && (
+              <Flex wrap="wrap" gap={2}>
+                {club.links.map((url) => (
+                  <Button key={url} as="a" href={url} target="_blank" rel="noreferrer" size="sm" variant="outline" borderColor={border}>
+                    {linkName(url)}
+                  </Button>
+                ))}
+              </Flex>
+            )}
+          </Flex>
+        </AccordionPanel>
+      </AccordionItem>
+    </Box>
+  );
+}

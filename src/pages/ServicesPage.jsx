@@ -45,10 +45,15 @@ import {
   TabPanel,
   useColorModeValue,
 } from "@chakra-ui/react";
+import { Accordion, VStack } from "@chakra-ui/react";
 import ServicesCard from "../components/ServicesCard";
+import ClubCard from "../components/clubs/ClubCard";
+import DataState from "../components/DataState";
+import { useUomData } from "../hooks/useUomData";
 import { useScrollToTopOnLoad, useServices } from "../hooks"
 export default function ServicesPage() {
   const services = useServices();
+  const clubs = useUomData("clubs");
   useScrollToTopOnLoad();
 
   return (
@@ -64,7 +69,21 @@ export default function ServicesPage() {
           })}
         </TabList>
         <TabPanels>
-          {services.map(({ services }) => {
+          {services.map(({ services, isClubs }) => {
+            // Clubs are scraped from uom.gr (clubs.json) and open right here
+            if (isClubs)
+              return (
+                <TabPanel>
+                  <Accordion allowToggle display="flex" justifyContent="center">
+                    <VStack w={{ sm: "100%", md: "90%", lg: "80%", "2xl": "60%", "3xl": "50%" }}>
+                      <DataState loading={clubs.loading} failed={clubs.failed} />
+                      {(clubs.data?.clubs ?? []).map((club) => (
+                        <ClubCard club={club} key={club.url} />
+                      ))}
+                    </VStack>
+                  </Accordion>
+                </TabPanel>
+              );
             return (
               <TabPanel>
                 {services.map((service) => {
