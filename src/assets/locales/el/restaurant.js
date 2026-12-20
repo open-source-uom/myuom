@@ -30,6 +30,7 @@ export default {
   mesimeriano: "Μεσημεριανό:",
   weekdays: "Καθημερινές",
   weekendsAndHolidays: "Σ/Κ και Αργίες",
+  everyDay: "Καθημερινά",
   vradino: "Βραδινό:",
   olesOiMeres: "Όλες οι μέρες",
   monday: "ΔΕΥΤΕΡΑ",
