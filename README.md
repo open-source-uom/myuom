@@ -76,6 +76,34 @@ It was designed to facilitate students' daily interactions with the university.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+### Data from uom.gr
+
+The restaurant menu, academic staff, secretariats, schedules, announcements, graduation, clubs & the library's notices come straight from uom.gr, nobody types them in.
+`npm run scrape` reads them and writes plain JSON (and copies of the schedule PDFs). The `Update uom.gr data` workflow publishes them on the `gh-pages` branch, which GitHub Pages serves at https://open-source-uom.github.io/myuom/api/, and the app fetches them from there, so they update without deploying the app:
+
+| File | What's in it | Read from |
+| --- | --- | --- |
+| `api/restaurant.json` | menu of the week (dishes in Greek & English), opening hours | the weekly menu PDF of Student Care |
+| `api/staff.json` | academic staff per department, names in Greek & English | each department's staff page |
+| `api/schedules.json` | newest course & exam schedules per department | each department's schedule pages |
+| `api/news.json` | each department's 10 newest posts, with their text & files | each department's home page & the posts |
+| `api/secretariats.json` | each secretariat's hours, phones & email, as written on its page | each department's secretariat page |
+| `api/graduation.json` | each department's newest posts about graduation, or its page about it | each department's graduation page |
+| `api/library.json` | the library's notices about its opening hours | the news on lib.uom.gr |
+| `api/clubs.json` | student clubs & teams, what they do (Greek & English) & how to reach them | the Δικτυώσου list on uom.gr/foithtika & each club's page |
+
+The workflow runs every hour and only pushes to `gh-pages` when something changed (Pages has to be turned on once in the repo settings: deploy from the `gh-pages` branch).
+uom.gr blocks clients that ask for too much in a few minutes, so the scraper waits 8 seconds between requests (`UOM_DELAY_MS`), does one department per run (`UOM_DEPARTMENTS_PER_RUN`, the next run takes the next one), reads only posts & club pages it hasn't seen (a few per run) and stops the moment it's blocked, keeping the last data it had.
+To work on it locally, `npm run scrape` writes to `public/api` (or wherever `UOM_OUT` says), and `VITE_UOM_API=/api` in `.env.local` makes `npm run dev` read that instead of GitHub Pages.
+To refresh specific departments by hand: `npm run scrape -- staff schedules --dep=dai,eco`.
+Files attached to posts aren't copied, they're linked on uom.gr.
+
+The dishes are put in English with the [`translate`](https://www.npmjs.com/package/translate) package (Google by default, `TRANSLATE_ENGINE` & `TRANSLATE_KEY` for DeepL, Libre or Yandex). Only new dishes get sent, and the ones it gets wrong are fixed by hand in `scripts/uom/menu-en-fixes.js`.
+
+Some things aren't on uom.gr in a form we can read, so they're still kept by hand: the days the restaurant is closed (`src/assets/data/RestaurantSchedule.js`) and staff offices (`src/assets/data/professors/offices.js`).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 <!-- CONTRIBUTING -->
 
 ## Contributing
