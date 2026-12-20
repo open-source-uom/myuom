@@ -60,6 +60,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "node-html-parser": "^9.0.22",
     "prettier": "3.3.3",
+    "translate": "^3.1.1",
     "vite": "^6.2.1"
   }
 }
