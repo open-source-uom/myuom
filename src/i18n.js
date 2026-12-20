@@ -61,6 +61,7 @@ const resources = {
       masters: "Masters",
       error_title: "No Department selected",
       error_description: "Please select Department from Settings",
+      data_failed: "Couldn't load this right now, check your connection",
       graduation_redirection_message:"Redirecting to section",
       graduation_description:"Please select Department from Settings"
       // //constants.js --> offices
@@ -121,6 +122,7 @@ const resources = {
       masters: "Μεταπτυχιακά",
       error_title: "Δεν έχει επιλεγεί τμήμα",
       error_description: "Παρακαλώ επιλέξτε τμήμα από τις ρυθμίσεις",
+      data_failed: "Δεν ήταν δυνατή η φόρτωση, ελέγξτε τη σύνδεσή σας",
       graduation_redirection_message:"Ανακατεύθυνση στο τμήμα",
       graduation_description:"Παρακαλώ επιλέξτε τμήμα από τις ρυθμίσεις."
       //constants.js
