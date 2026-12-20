@@ -47,13 +47,8 @@ import { register } from "swiper/element/bundle";
 export default function TodaysMenu() {
   const swiperRef = useRef(null);
 
-  const { isLunch, isTomorrow } = useTodaysMenu();
-
-  let aggregatedMenu = { today: {}, tomorrow: {} };
-  aggregatedMenu["today"]["gevma"] = useTodaysMenu("gevma");
-  aggregatedMenu["today"]["deipno"] = useTodaysMenu("deipno");
-  aggregatedMenu["tomorrow"]["gevma"] = useTodaysMenu("gevma epomenhs");
-  aggregatedMenu["tomorrow"]["deipno"] = useTodaysMenu("deipno epomenhs");
+  const todaysMenu = useTodaysMenu();
+  const { isLunch, isTomorrow, fullMenu } = todaysMenu ?? {};
 
   function updateActiveIndex() {
     return isLunch || isTomorrow ? 0 : 1;
@@ -91,6 +86,8 @@ export default function TodaysMenu() {
 
   }, []);
 
+  if (!todaysMenu) return null;
+
   return (
     <>
       <Flex w="100%" justifyContent="center">
@@ -117,8 +114,9 @@ export default function TodaysMenu() {
     justifyContent="center"
   >
   <MenuTable
+    key={`${isTomorrow ? "tomorrow" : "today"}-${i18n.language}`}
     title={isTomorrow ? i18n.t("avriano") : i18n.t("simerino")}
-    fullMenu={aggregatedMenu[isTomorrow ? "tomorrow" : "today"]}
+    fullMenu={fullMenu}
     isActive={(isTomorrow ? i18n.t("avriano") : i18n.t("simerino"))==="Today's"}
   />
   </Flex>
