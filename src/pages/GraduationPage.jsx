@@ -36,7 +36,7 @@
 
 */
 
-import { Accordion, Button, Flex, Heading, Text, useColorModeValue } from "@chakra-ui/react";
+import { Accordion, Button, Flex, Text, useColorModeValue } from "@chakra-ui/react";
 import PostCard from "../components/news/PostCard";
 import DataState from "../components/DataState";
 import { useUomData } from "../hooks/useUomData";
@@ -55,9 +55,6 @@ export default function GraduationPage() {
   return (
     <Flex direction="column" alignItems="center" px={{ sm: "1rem", lg: 0 }}>
       <Flex direction="column" alignItems="center" gap={3} w={{ sm: "100%", lg: "65%", xl: "60%" }}>
-        <Heading fontFamily="Syne" textAlign="center" mt="1rem" fontSize={{ sm: 22, md: 26, lg: 30 }}>
-          {i18n.t("orkomosies")}
-        </Heading>
         {depName && <Text fontFamily="Syne">{depName}</Text>}
         {!depCode && <Text fontFamily="Syne">{i18n.t("graduation_description")}</Text>}
         <DataState loading={loading} failed={failed} />

@@ -36,7 +36,7 @@
 
 */
 
-import { Button, Flex, Heading, Text, useColorModeValue } from "@chakra-ui/react";
+import { Button, Flex, Text, useColorModeValue } from "@chakra-ui/react";
 import { useState } from "react";
 import { useDepName, useScheduleData, useScrollToTopOnLoad } from "../hooks";
 import PdfViewer from "../components/schedule/PdfViewer";
@@ -97,9 +97,6 @@ export default function SchedulePage({ examsProp }) {
   return (
     <Flex direction="column" alignItems="center" px={{ sm: "1rem", lg: 0 }}>
       <Flex direction="column" alignItems="center" gap={4} w={{ sm: "100%", lg: "80%", "2xl": "65%" }}>
-        <Heading fontFamily="Syne" textAlign="center" mt="1rem" fontSize={{ sm: 22, md: 26, lg: 30 }}>
-          {i18n.t(examsProp ? "exams_schedule" : "course_schedule")}
-        </Heading>
         {depName && <Text fontFamily="Syne">{depName}</Text>}
         <DataState loading={loading} failed={failed} />
         {loading || failed ? null : !depCode ? (
