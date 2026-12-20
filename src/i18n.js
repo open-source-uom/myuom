@@ -62,6 +62,8 @@ const resources = {
       error_title: "No Department selected",
       error_description: "Please select Department from Settings",
       data_failed: "Couldn't load this right now, check your connection",
+      download_pdf: "Download PDF",
+      pdf_failed: "Couldn't open the schedule, try downloading it",
       graduation_redirection_message:"Redirecting to section",
       graduation_description:"Please select Department from Settings"
       // //constants.js --> offices
@@ -123,6 +125,8 @@ const resources = {
       error_title: "Δεν έχει επιλεγεί τμήμα",
       error_description: "Παρακαλώ επιλέξτε τμήμα από τις ρυθμίσεις",
       data_failed: "Δεν ήταν δυνατή η φόρτωση, ελέγξτε τη σύνδεσή σας",
+      download_pdf: "Λήψη PDF",
+      pdf_failed: "Δεν ήταν δυνατό να ανοίξει το πρόγραμμα, δοκιμάστε να το κατεβάσετε",
       graduation_redirection_message:"Ανακατεύθυνση στο τμήμα",
       graduation_description:"Παρακαλώ επιλέξτε τμήμα από τις ρυθμίσεις."
       //constants.js
