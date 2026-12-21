@@ -1,8 +1,10 @@
+import debateClub from "../clubs/debate-club.png";
 import esn from "../clubs/esn.png";
 import financeClub from "../clubs/finance-club.jpg";
 import ieeeSb from "../clubs/ieee-sb.png";
 import legein from "../clubs/legein.jpg";
 import opensource from "../clubs/opensource.jpg";
+import syllogosFoititon from "../clubs/syllogos-foititon.png";
 import tedx from "../clubs/tedx.jpg";
 
 // What uom.gr doesn't have for some clubs, mostly the ones whose link on
@@ -22,4 +24,6 @@ export default {
   "https://www.uom.gr/finance-club-uom": { logo: financeClub },
   "https://www.uom.gr/ieee-student-branch": { logo: ieeeSb },
   "https://www.uom.gr/rhtorikos-omilos-legein": { logo: legein },
+  "https://www.uom.gr/uom-debate-club": { logo: debateClub },
+  "https://www.uom.gr/syllogos-foithton-20669": { logo: syllogosFoititon },
 };
