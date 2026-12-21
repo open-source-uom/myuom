@@ -12,7 +12,7 @@ import {
   useColorModeValue,
 } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
-
+import STUDENT_CLUBS from "../../assets/data/StudentClubs";
 
 const linkName = (url) => {
   const host = new URL(url).hostname.replace(/^www\./, "");
@@ -20,12 +20,15 @@ const linkName = (url) => {
   return known[host] ?? host;
 };
 
-// What a club does & how to reach it, read from its page on uom.gr
+// What a club does & how to reach it, read from its page on uom.gr, with the logos
+// StudentClubs.js keeps by hand for clubs uom.gr has none for
 export default function ClubCard({ club }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("en") ? "en" : "el";
   const border = useColorModeValue("#0050e0", "#f3f3f3");
   const text = useColorModeValue("black", "white");
+  const byHand = STUDENT_CLUBS[club.url] ?? {};
+  const logo = club.logo ?? byHand.logo;
   const description = club.description[lang].length ? club.description[lang] : club.description.el;
 
   return (
@@ -33,9 +36,7 @@ export default function ClubCard({ club }) {
       <AccordionItem border="none" w="100%">
         <AccordionButton _hover={{ bg: "transparent" }} gap={3} fontFamily="Syne" color={text} textAlign="left">
           <Image
-            src={club.logo ?? undefined}
-            // Some clubs' sites don't serve their logo to other sites, without a referrer they do
-            referrerPolicy="no-referrer"
+            src={logo}
             fallback={<Avatar name={club.name} width="60px" height="60px" flexShrink={0} />}
             width="60px"
             height="60px"

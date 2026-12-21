@@ -100,7 +100,7 @@ Files attached to posts aren't copied, they're linked on uom.gr.
 
 The dishes are put in English with the [`translate`](https://www.npmjs.com/package/translate) package (Google by default, `TRANSLATE_ENGINE` & `TRANSLATE_KEY` for DeepL, Libre or Yandex). Only new dishes get sent, and the ones it gets wrong are fixed by hand in `scripts/uom/menu-en-fixes.js`.
 
-Some things aren't on uom.gr in a form we can read, so they're still kept by hand: the days the restaurant is closed (`src/assets/data/RestaurantSchedule.js`), staff offices (`src/assets/data/professors/offices.js`) and the logos of clubs uom.gr has none for (`scripts/uom/club-logos.js`).
+Some things aren't on uom.gr in a form we can read, so they're still kept by hand: the days the restaurant is closed (`src/assets/data/RestaurantSchedule.js`), staff offices (`src/assets/data/professors/offices.js`) and the logos of clubs uom.gr has none for (`src/assets/data/StudentClubs.js`).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
