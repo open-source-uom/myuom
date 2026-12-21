@@ -24,8 +24,10 @@ const KNOWN_EN = {
   "Αντιπρόεδρος Τμήματος": "Deputy Head of the Department",
 };
 
+// Surname first. Double names come with spaces around the dash
+// ("Χρήστου - Βαρσακέλης Δημήτριος"), so they're joined before splitting
 const splitName = (full) => {
-  const [last, ...first] = clean(full).split(" ");
+  const [last, ...first] = clean(full).replace(/\s*[-–]\s*/g, "-").split(" ");
   return { first: first.join(" "), last };
 };
 
