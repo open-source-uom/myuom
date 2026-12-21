@@ -33,7 +33,7 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
-      - run: npm install
+      - run: npm ci
 
       # What's published so far is also where the scraper starts from: it keeps
       # whatever a part didn't manage to refresh and reuses translations & posts
