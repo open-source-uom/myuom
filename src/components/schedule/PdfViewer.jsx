@@ -15,6 +15,15 @@ const loadPdfjs = async () => {
 
 const ZOOMS = [1, 1.5, 2, 3];
 
+// The closest element that scrolls up & down, the page itself if none
+const scrollParent = (el) => {
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if (/auto|scroll/.test(overflowY) && node.scrollHeight > node.clientHeight) return node;
+  }
+  return document.scrollingElement;
+};
+
 // Draws every page of the PDF into the page itself, phones won't show
 // a PDF inside an iframe and opening it elsewhere takes the student out of the app
 export default function PdfViewer({ url }) {
@@ -23,6 +32,28 @@ export default function PdfViewer({ url }) {
   const [zoom, setZoom] = useState(0);
   const [state, setState] = useState("loading");
   const border = useColorModeValue("#0050e0", "#f3f3f3");
+
+  // A finger already moves the pages around, a mouse drags them the same way,
+  // sideways inside the viewer & up and down with the page
+  const drag = useRef(null);
+  const [dragging, setDragging] = useState(false);
+  const onPointerDown = (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag.current = { x: e.clientX, y: e.clientY, page: scrollParent(wrapper.current) };
+    wrapper.current.setPointerCapture(e.pointerId);
+    setDragging(true);
+  };
+  const onPointerMove = (e) => {
+    if (!drag.current) return;
+    wrapper.current.scrollLeft -= e.clientX - drag.current.x;
+    drag.current.page.scrollTop -= e.clientY - drag.current.y;
+    drag.current.x = e.clientX;
+    drag.current.y = e.clientY;
+  };
+  const onPointerUp = () => {
+    drag.current = null;
+    setDragging(false);
+  };
 
   // Pages are drawn for the width the viewer has now and then sized in %,
   // so a scrollbar coming & going doesn't draw them all over again
@@ -89,7 +120,23 @@ export default function PdfViewer({ url }) {
           {i18n.t("download_pdf")}
         </Button>
       </Flex>
-      <Flex ref={wrapper} w="100%" direction="column" overflowX="auto" border="2px" borderColor={border} borderRadius="16px" p={2}>
+      <Flex
+        ref={wrapper}
+        w="100%"
+        direction="column"
+        overflowX="auto"
+        border="2px"
+        borderColor={border}
+        borderRadius="16px"
+        p={2}
+        cursor={dragging ? "grabbing" : "grab"}
+        userSelect="none"
+        sx={{ scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+      >
         {state === "loading" && !pages.current?.childElementCount && <Spinner alignSelf="center" my={8} />}
         {state === "failed" && (
           <Text fontFamily="Syne" textAlign="center" my={8}>
