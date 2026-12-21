@@ -34,6 +34,8 @@ export default function ClubCard({ club }) {
         <AccordionButton _hover={{ bg: "transparent" }} gap={3} fontFamily="Syne" color={text} textAlign="left">
           <Image
             src={club.logo ?? undefined}
+            // Some clubs' sites don't serve their logo to other sites, without a referrer they do
+            referrerPolicy="no-referrer"
             fallback={<Avatar name={club.name} width="60px" height="60px" flexShrink={0} />}
             width="60px"
             height="60px"
