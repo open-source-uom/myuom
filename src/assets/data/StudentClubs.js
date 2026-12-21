@@ -1,5 +1,7 @@
 import esn from "../clubs/esn.png";
 import financeClub from "../clubs/finance-club.jpg";
+import ieeeSb from "../clubs/ieee-sb.png";
+import legein from "../clubs/legein.jpg";
 import opensource from "../clubs/opensource.jpg";
 import tedx from "../clubs/tedx.jpg";
 
@@ -18,4 +20,6 @@ export default {
   "https://www.tedxuniversityofmacedonia.com/el/": { logo: tedx },
   "http://uom.esngreece.gr/": { logo: esn },
   "https://www.uom.gr/finance-club-uom": { logo: financeClub },
+  "https://www.uom.gr/ieee-student-branch": { logo: ieeeSb },
+  "https://www.uom.gr/rhtorikos-omilos-legein": { logo: legein },
 };
