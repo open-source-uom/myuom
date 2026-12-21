@@ -26,7 +26,9 @@ export async function listClubs() {
   return clubs;
 }
 
-export const isUomPage = (url) => new URL(url).hostname === "www.uom.gr";
+const SOCIAL = /insta(gram)?\b|facebook|linkedin|twitter|youtube|tiktok|discord/i;
+
+export const isUomPage =(url) => new URL(url).hostname === "www.uom.gr";
 
 export async function readClubPage(url) {
   const root = parse(await getHtml(url));
@@ -48,7 +50,11 @@ export async function readClubPage(url) {
     else if (/^https?:/.test(href) && !href.startsWith(BASE)) links.push(href);
   }
 
-  const logo = content.querySelector("img")?.getAttribute("src");
+  // A club without a logo can still have Instagram & co. icons, those aren't its logo
+  const logo = content
+    .querySelectorAll("img")
+    .find((img) => !SOCIAL.test(img.getAttribute("src") ?? "") && !SOCIAL.test(img.closest("a")?.getAttribute("href") ?? ""))
+    ?.getAttribute("src");
   return {
     logo: logo ? absolute(logo, url) : null,
     description,
