@@ -19,6 +19,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isUomPage, listClubs, readClubPage } from "./clubs.js";
+import CLUB_LOGOS from "./club-logos.js";
 import { DEPARTMENTS, loadDepartment } from "./departments.js";
 import { readGraduationPage } from "./graduation.js";
 import { listHoursNotices, readNotice } from "./library.js";
@@ -242,6 +243,7 @@ if (!blocked && runs("clubs")) {
       if (!page && !before) continue; // its turn comes in a later run
       clubs.push(page ? { name: club.name, url: club.url, ...page, description: { el: page.description, en: [] } } : before);
     }
+    for (const c of clubs) c.logo ??= CLUB_LOGOS[c.url] ?? null;
 
     // English for the descriptions, reusing what we had
     const knownEn = {};
