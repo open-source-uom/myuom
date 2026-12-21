@@ -20,8 +20,8 @@ const linkName = (url) => {
   return known[host] ?? host;
 };
 
-// What a club does & how to reach it, read from its page on uom.gr, with the logos
-// StudentClubs.js keeps by hand for clubs uom.gr has none for
+// What a club does & how to reach it, read from its page on uom.gr, with what
+// StudentClubs.js keeps by hand for clubs uom.gr doesn't have it for
 export default function ClubCard({ club }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("en") ? "en" : "el";
@@ -29,7 +29,9 @@ export default function ClubCard({ club }) {
   const text = useColorModeValue("black", "white");
   const byHand = STUDENT_CLUBS[club.url] ?? {};
   const logo = club.logo ?? byHand.logo;
-  const description = club.description[lang].length ? club.description[lang] : club.description.el;
+  const descriptions = club.description.el.length ? club.description : byHand.description ?? club.description;
+  const description = descriptions[lang].length ? descriptions[lang] : descriptions.el;
+  const links = [...new Set([...club.links, ...(byHand.links ?? [])])];
 
   return (
     <Box w="100%" borderRadius="20" overflow="hidden" border="2px" borderColor={border}>
@@ -62,9 +64,9 @@ export default function ClubCard({ club }) {
                 </Text>
               </Text>
             ))}
-            {club.links.length > 0 && (
+            {links.length > 0 && (
               <Flex wrap="wrap" gap={2}>
-                {club.links.map((url) => (
+                {links.map((url) => (
                   <Button key={url} as="a" href={url} target="_blank" rel="noreferrer" size="sm" variant="outline" borderColor={border}>
                     {linkName(url)}
                   </Button>
