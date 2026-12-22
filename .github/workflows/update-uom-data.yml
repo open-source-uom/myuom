@@ -33,29 +33,51 @@ jobs:
     defaults:
       run:
         shell: bash
+    # The runner keeps its folder between runs, and its disk can be as small &
+    # slow as a Pi's SD card, so node_modules & the gh-pages checkout are kept
+    # and only what changed gets written
     steps:
       - uses: actions/checkout@v4
+        with:
+          clean: false
 
+      # Node is downloaded once and reused, a newer 20.x isn't fetched every run
       - uses: actions/setup-node@v4
         with:
           node-version: 20.x
-          cache: npm
-          cache-dependency-path: package-lock.json
 
-      - run: npm ci
+      - name: Install, only when the dependencies changed
+        run: |
+          want="$(node --version) $(sha256sum package-lock.json | cut -d' ' -f1)"
+          if [ "$(cat node_modules/.installed 2>/dev/null)" = "$want" ]; then
+            echo "node_modules is up to date"
+          else
+            npm ci --no-audit --no-fund
+            npm cache clean --force
+            echo "$want" > node_modules/.installed
+          fi
 
       # What's published so far is also where the scraper starts from: it keeps
       # whatever a part didn't manage to refresh and reuses translations & posts
       - name: Check out gh-pages
         run: |
-          # A self-hosted runner keeps its folder between runs, clear last run's checkout
-          rm -rf pages
           git worktree prune
-          git branch -D gh-pages 2>/dev/null || true
           if git ls-remote --exit-code --heads origin gh-pages; then
             git fetch --depth 1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
-            git worktree add pages origin/gh-pages
+            if [ -e pages/.git ]; then
+              # Last run's checkout, brought up to date in place
+              git -C pages checkout -q --detach origin/gh-pages
+              git -C pages reset -q --hard
+              git -C pages clean -q -fdx
+            else
+              rm -rf pages
+              git worktree prune
+              git worktree add pages origin/gh-pages
+            fi
           else
+            rm -rf pages
+            git worktree prune
+            git branch -D gh-pages 2>/dev/null || true
             git worktree add --orphan -b gh-pages pages
           fi
 
