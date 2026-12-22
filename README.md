@@ -92,8 +92,8 @@ The restaurant menu, academic staff, secretariats, schedules, announcements, gra
 | `api/library.json` | the library's notices about its opening hours | the news on lib.uom.gr |
 | `api/clubs.json` | student clubs & teams, what they do (Greek & English) & how to reach them | the Δικτυώσου list on uom.gr/foithtika & each club's page |
 
-The workflow runs every hour and only pushes to `gh-pages` when something changed (Pages has to be turned on once in the repo settings: deploy from the `gh-pages` branch).
-uom.gr blocks clients that ask for too much in a few minutes, so the scraper waits 8 seconds between requests (`UOM_DELAY_MS`), does one department per run (`UOM_DEPARTMENTS_PER_RUN`, the next run takes the next one), reads only posts & club pages it hasn't seen (a few per run) and stops the moment it's blocked, keeping the last data it had. After a block it leaves uom.gr alone for 12 hours (`UOM_BACKOFF_HOURS`, remembered in `api/state.json`), since asking again only keeps the block going; `--now`, or "now" when running the workflow by hand, tries anyway.
+The workflow runs once a day and only pushes to `gh-pages` when something changed (Pages has to be turned on once in the repo settings: deploy from the `gh-pages` branch).
+uom.gr blocks clients that ask for too much in a few minutes, so a run asks only for what's due (`scripts/uom/due.js`): the menu & news every day, schedules & graduation every week, secretariats every month, clubs every 3 months and staff every 6. It waits 8 seconds between requests (`UOM_DELAY_MS`), asks for 25 things at most (`UOM_MAX_REQUESTS`, the daily things first, whatever is left waits for the next day), reads a post's text only once and stops the moment it's blocked, keeping the last data it had. After a block it leaves uom.gr alone for 12 hours (`UOM_BACKOFF_HOURS`, remembered in `api/state.json`), since asking again only keeps the block going; `--now`, or "now" when running the workflow by hand, tries anyway.
 To work on it locally, `npm run scrape` writes to `public/api` (or wherever `UOM_OUT` says), and `VITE_UOM_API=/api` in `.env.local` makes `npm run dev` read that instead of GitHub Pages.
 To refresh specific departments by hand: `npm run scrape -- staff schedules --dep=dai,eco`.
 Files attached to posts aren't copied, they're linked on uom.gr.
@@ -110,7 +110,7 @@ uom.gr's firewall turns GitHub's own machines away from the very first request (
 
 1. The machine needs git 2.42 or newer, bash (Git for Windows comes with it) and about 1 GB of disk. Node is set up by the workflow itself, and the workflow keeps `node_modules` & its `gh-pages` checkout between runs, reinstalling only when `package-lock.json` changes, so a run writes very little (fine for a Pi's SD card).
 2. Settings > Actions > Runners > New self-hosted runner (needs admin on the repo) and run the commands GitHub shows there. When `config` asks for labels add `uom-scraper`, it's the label the workflow asks for. Then install it as a service so it starts with the machine (`sudo ./svc.sh install` & `sudo ./svc.sh start` on Linux, `--runasservice` when configuring on Windows).
-3. Run `Update uom.gr data` once by hand from the Actions tab to check it, the hourly runs take it from there.
+3. Run `Update uom.gr data` once by hand from the Actions tab to check it, the daily runs take it from there.
 
 The repo is public, so the runner must never run code from someone else's pull request:
 

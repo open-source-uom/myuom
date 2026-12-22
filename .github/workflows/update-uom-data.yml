@@ -9,9 +9,10 @@ name: Update uom.gr data
 # gh-pages, / (root).
 on:
   schedule:
-    # Every hour: the menu, clubs & library each time and one department
-    # (uom.gr blocks too many requests at once), so each department 3 times a day
-    - cron: "15 * * * *"
+    # Once a day, 07:15 in Greece (08:15 in summer). A run does only what's due:
+    # the menu every day, news daily, schedules weekly, the secretariat monthly,
+    # clubs every 3 months & staff every 6 (scripts/uom/due.js)
+    - cron: "15 5 * * *"
   workflow_dispatch:
     inputs:
       now:
