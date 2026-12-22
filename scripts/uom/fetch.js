@@ -8,8 +8,20 @@ export const BASE = "https://www.uom.gr";
 const USER_AGENT =
   "myUoM data updater (+https://github.com/open-source-uom/myuom)";
 const DELAY_MS = Number(process.env.UOM_DELAY_MS ?? 8000);
-// Node would wait minutes on a connection that hangs, the hourly run can't
+// Node would wait minutes on a connection that hangs, a scheduled run can't
 const TIMEOUT_MS = 60 * 1000;
+
+// What one run may ask www.uom.gr for, whatever else is due waits for the next run
+const MAX_REQUESTS = Number(process.env.UOM_MAX_REQUESTS ?? 25);
+let requests = 0;
+export const uomRequests = () => requests;
+
+export class OutOfRequestsError extends Error {
+  constructor() {
+    super(`asked uom.gr for ${MAX_REQUESTS} things already this run`);
+    this.name = "OutOfRequestsError";
+  }
+}
 
 export class BlockedError extends Error {
   constructor(url, what = "with its firewall page") {
@@ -29,6 +41,10 @@ const isFirewallPage = (html) =>
   html.length < 2000 && html.includes("myfirewall-ajax.php");
 
 async function get(url) {
+  if (new URL(url).hostname === "www.uom.gr") {
+    if (requests >= MAX_REQUESTS) throw new OutOfRequestsError();
+    requests++;
+  }
   await wait();
   let res;
   try {
