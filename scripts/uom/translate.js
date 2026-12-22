@@ -1,7 +1,7 @@
-// Greek to English for the menu dishes, with the `translate` package: like
-// Python's deep-translator it's one API over Google (default, no key), DeepL,
-// LibreTranslate & Yandex. To use another one set TRANSLATE_ENGINE and
-// TRANSLATE_KEY, e.g. TRANSLATE_ENGINE=deepl.
+// Greek to English for the menu dishes & the club descriptions, with the
+// `translate` package: like Python's deep-translator it's one API over Google
+// (default, no key), DeepL, LibreTranslate & Yandex. To use another one set
+// TRANSLATE_ENGINE and TRANSLATE_KEY, e.g. TRANSLATE_ENGINE=deepl.
 
 import translate from "translate";
 import FIXES from "./menu-en-fixes.js";

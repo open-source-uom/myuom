@@ -28,7 +28,7 @@ export async function listClubs() {
 
 const SOCIAL = /insta(gram)?\b|facebook|linkedin|twitter|youtube|tiktok|discord/i;
 
-export const isUomPage =(url) => new URL(url).hostname === "www.uom.gr";
+export const isUomPage = (url) => new URL(url).hostname === "www.uom.gr";
 
 export async function readClubPage(url) {
   const root = parse(await getHtml(url));
