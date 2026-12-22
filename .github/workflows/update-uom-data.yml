@@ -13,6 +13,11 @@ on:
     # (uom.gr blocks too many requests at once), so each department 3 times a day
     - cron: "15 * * * *"
   workflow_dispatch:
+    inputs:
+      now:
+        description: Try uom.gr even if it blocked us in the last 12 hours
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -85,7 +90,7 @@ jobs:
       - name: Scrape uom.gr
         id: scrape
         continue-on-error: true
-        run: npm run scrape
+        run: npm run scrape -- ${{ inputs.now && '--now' || '' }}
         env:
           UOM_OUT: ${{ github.workspace }}/pages/api
 
