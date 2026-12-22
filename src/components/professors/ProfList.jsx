@@ -133,7 +133,7 @@ export default function ProfList() {
               {rank}
             </Text>
             {profs.map((prof) => (
-              <ProfComponent prof={prof} key={`${prof.email}-${prof.tel}`} />
+              <ProfComponent prof={prof} key={prof.id} />
             ))}
           </Fragment>
         ))

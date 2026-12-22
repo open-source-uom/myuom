@@ -13,6 +13,7 @@ export const useProfessors = (depCode) => {
   return members.map((member) => {
     const place = offices[member.email?.split("@")[0]] ?? {};
     return {
+      id: member.slug,
       fname: member.name[lang].first,
       lname: member.name[lang].last,
       rank: member.rank?.[lang] ?? "",

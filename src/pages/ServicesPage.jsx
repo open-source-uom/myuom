@@ -65,15 +65,15 @@ export default function ServicesPage() {
       >
         <TabList flex="1">
           {services.map((service) => {
-            return <Tab>{service.tabName}</Tab>;
+            return <Tab key={service.tabName}>{service.tabName}</Tab>;
           })}
         </TabList>
         <TabPanels>
-          {services.map(({ services, isClubs }) => {
+          {services.map(({ tabName, services, isClubs }) => {
             // Clubs are scraped from uom.gr (clubs.json) and open right here
             if (isClubs)
               return (
-                <TabPanel>
+                <TabPanel key={tabName}>
                   <Accordion allowToggle display="flex" justifyContent="center">
                     <VStack w={{ sm: "100%", md: "90%", lg: "80%", "2xl": "60%", "3xl": "50%" }}>
                       <DataState loading={clubs.loading} failed={clubs.failed} />
@@ -85,7 +85,7 @@ export default function ServicesPage() {
                 </TabPanel>
               );
             return (
-              <TabPanel>
+              <TabPanel key={tabName}>
                 {services.map((service) => {
                   return <ServicesCard srv={service} key={service.url} />;
                 })}

@@ -53,8 +53,8 @@ export default function ClubCard({ club }) {
         </AccordionButton>
         <AccordionPanel pb={5} fontFamily="Syne">
           <Flex direction="column" gap={3}>
-            {description.map((paragraph) => (
-              <Text key={paragraph.slice(0, 40)}>{paragraph}</Text>
+            {description.map((paragraph, index) => (
+              <Text key={index}>{paragraph}</Text>
             ))}
             {club.emails.map((email) => (
               <Text key={email} as="span" fontWeight="bold">
