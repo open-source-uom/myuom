@@ -57,6 +57,11 @@ export default function AnnouncementsPage() {
         <DataState loading={loading} failed={failed} />
         {!depCode ? (
           <Text fontFamily="Syne">{i18n.t("error_description")}</Text>
+        ) : loading || failed ? null : !posts.length ? (
+          // A department's posts come in on its turn of the hourly update
+          <Text fontFamily="Syne" textAlign="center">
+            {i18n.t("nothing_yet")}
+          </Text>
         ) : (
           <Accordion allowToggle w="100%" display="flex" flexDirection="column" gap={3}>
             {posts.map((post) => (

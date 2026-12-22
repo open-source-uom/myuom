@@ -66,6 +66,7 @@ const resources = {
       pdf_failed: "Couldn't open the schedule, try downloading it",
       no_schedule_yet: "The department hasn't posted this schedule yet",
       read_on_uom: "Read it on uom.gr",
+      nothing_yet: "Nothing here for this department yet, check back in a bit",
       library_hours_notices: "Changes to the opening hours",
       graduation_redirection_message:"Redirecting to section",
       graduation_description:"Please select Department from Settings"
@@ -132,6 +133,7 @@ const resources = {
       pdf_failed: "Δεν ήταν δυνατό να ανοίξει το πρόγραμμα, δοκιμάστε να το κατεβάσετε",
       no_schedule_yet: "Το τμήμα δεν έχει ανεβάσει ακόμα αυτό το πρόγραμμα",
       read_on_uom: "Διαβάστε το στο uom.gr",
+      nothing_yet: "Δεν υπάρχει τίποτα ακόμα για το τμήμα, δείτε ξανά σε λίγο",
       library_hours_notices: "Αλλαγές στο ωράριο",
       graduation_redirection_message:"Ανακατεύθυνση στο τμήμα",
       graduation_description:"Παρακαλώ επιλέξτε τμήμα από τις ρυθμίσεις."

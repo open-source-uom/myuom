@@ -58,6 +58,12 @@ export default function GraduationPage() {
         {depName && <Text fontFamily="Syne">{depName}</Text>}
         {!depCode && <Text fontFamily="Syne">{i18n.t("graduation_description")}</Text>}
         <DataState loading={loading} failed={failed} />
+        {depCode && !loading && !failed && !graduation?.posts.length && !graduation?.page && (
+          // A department's page comes in on its turn of the hourly update
+          <Text fontFamily="Syne" textAlign="center">
+            {i18n.t("nothing_yet")}
+          </Text>
+        )}
         {graduation?.posts.length > 0 && (
           <Accordion allowToggle w="100%" display="flex" flexDirection="column" gap={3}>
             {graduation.posts.map((post) => (
