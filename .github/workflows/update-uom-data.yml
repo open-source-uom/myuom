@@ -10,8 +10,8 @@ name: Update uom.gr data
 on:
   schedule:
     # Once a day, 07:15 in Greece (08:15 in summer). A run does only what's due:
-    # the menu every day, news daily, schedules weekly, the secretariat monthly,
-    # clubs every 3 months & staff every 6 (scripts/uom/due.js)
+    # the menu & news every day, the rest (schedules, graduation, secretariats,
+    # clubs, staff) every week (scripts/uom/due.js)
     - cron: "15 5 * * *"
   workflow_dispatch:
     inputs:

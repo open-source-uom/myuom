@@ -209,8 +209,8 @@ if (!stopped() && ["staff", "secretariat", "schedules", "news", "graduation"].so
   }
 }
 
-// Clubs hardly change: the list and each club's page are read again every 3
-// months (due.js), a few club pages per run
+// The clubs list and each club's page are read again once a week (due.js), a
+// few club pages per run
 const CLUB_PAGES_PER_RUN = Number(process.env.UOM_CLUB_PAGES_PER_RUN ?? 4);
 const oldClubs = read("clubs.json")?.clubs ?? [];
 const clubPageDue = (club) => isUomPage(club.url) && due(`club:${club.url}`, "clubs");

@@ -18,15 +18,10 @@ test("reads the news once a day, even when the daily run starts a bit earlier th
   assert.equal(isDue(ago(12), EVERY.news, NOW), false);
 });
 
-test("leaves schedules for a week, the secretariat for a month, clubs for 3 months & staff for 6", () => {
+test("checks what hardly changes once a week", () => {
   const days = (n) => ago(n * 24);
-  assert.equal(isDue(days(6), EVERY.schedules, NOW), false);
-  assert.equal(isDue(days(7), EVERY.schedules, NOW), true);
-  assert.equal(isDue(days(6), EVERY.graduation, NOW), false);
-  assert.equal(isDue(days(29), EVERY.secretariat, NOW), false);
-  assert.equal(isDue(days(30), EVERY.secretariat, NOW), true);
-  assert.equal(isDue(days(89), EVERY.clubs, NOW), false);
-  assert.equal(isDue(days(90), EVERY.clubs, NOW), true);
-  assert.equal(isDue(days(179), EVERY.staff, NOW), false);
-  assert.equal(isDue(days(180), EVERY.staff, NOW), true);
+  for (const part of ["schedules", "graduation", "secretariat", "clubs", "staff"]) {
+    assert.equal(isDue(days(6), EVERY[part], NOW), false, part);
+    assert.equal(isDue(days(7), EVERY[part], NOW), true, part);
+  }
 });
