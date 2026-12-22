@@ -98,6 +98,8 @@ To work on it locally, `npm run scrape` writes to `public/api` (or wherever `UOM
 To refresh specific departments by hand: `npm run scrape -- staff schedules --dep=dai,eco`.
 Files attached to posts aren't copied, they're linked on uom.gr.
 
+`npm test` runs every reader on pages & a menu PDF saved from uom.gr (`scripts/uom/test/fixtures`) and checks what comes out, without going online. When uom.gr changes a page and a reader stops making sense of it, save the new page over the old one, see which test fails and fix the reader.
+
 The dishes are put in English with the [`translate`](https://www.npmjs.com/package/translate) package (Google by default, `TRANSLATE_ENGINE` & `TRANSLATE_KEY` for DeepL, Libre or Yandex). Only new dishes get sent, and the ones it gets wrong are fixed by hand in `scripts/uom/menu-en-fixes.js`.
 
 Some things aren't on uom.gr in a form we can read, so they're still kept by hand: the days the restaurant is closed (`src/assets/data/RestaurantSchedule.js`), staff offices (`src/assets/data/professors/offices.js`) and the logos & descriptions of clubs uom.gr has none for (`src/assets/data/StudentClubs.js`).
