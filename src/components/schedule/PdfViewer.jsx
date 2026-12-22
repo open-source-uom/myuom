@@ -116,7 +116,9 @@ export default function PdfViewer({ url }) {
             +
           </Button>
         </Flex>
-        <Button as="a" size="sm" variant="outline" borderColor={border} href={url} download>
+        {/* The PDFs are on GitHub Pages, another site than the app's, where browsers
+            ignore `download` and would open the file in place of the app */}
+        <Button as="a" size="sm" variant="outline" borderColor={border} href={url} download target="_blank" rel="noreferrer">
           {i18n.t("download_pdf")}
         </Button>
       </Flex>
