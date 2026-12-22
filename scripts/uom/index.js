@@ -6,6 +6,7 @@
 //   npm run scrape                       menu + the departments whose turn it is
 //   npm run scrape -- menu staff         only some parts
 //   npm run scrape -- --dep=ies,bso      these departments (--dep=all for every one)
+//   npm run scrape -- --now              try uom.gr even if it blocked us lately
 //   parts: menu, staff, secretariat, schedules, news, graduation, clubs, library
 //
 // uom.gr blocks anyone asking for ~30 pages in a few minutes, and one
@@ -13,7 +14,9 @@
 // run (an hour later) the next one (UOM_DEPARTMENTS_PER_RUN).
 //
 // A part that fails keeps what it had from the last run, so a bad day on
-// uom.gr never empties the app.
+// uom.gr never empties the app. Once uom.gr blocks us it stays that way for
+// hours, and asking again only keeps the block going, so after a block the
+// runs leave uom.gr alone for 12 hours (UOM_BACKOFF_HOURS) and only do the library.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -73,13 +76,21 @@ const fail = (what, err) => {
   console.error(`✗ ${what}: ${err.message}`);
 };
 
-let blocked = false;
+// state.json remembers when uom.gr last blocked us
+const BACKOFF_MS = Number(process.env.UOM_BACKOFF_HOURS ?? 12) * 60 * 60 * 1000;
+const state = read("state.json") ?? {};
+const restUntil = state.blockedAt ? Date.parse(state.blockedAt) + BACKOFF_MS : 0;
+const resting = !args.includes("--now") && Date.now() < restUntil;
+if (resting)
+  console.log(`uom.gr blocked us at ${state.blockedAt}, leaving it alone until ${new Date(restUntil).toISOString()} (--now to try anyway)`);
+
+let blocked = resting;
 const guard = (what, err) => {
   if (err.name === "BlockedError") blocked = true;
   fail(what, err);
 };
 
-if (runs("menu")) {
+if (!blocked && runs("menu")) {
   try {
     const before = read("restaurant.json");
     const menu = await scrapeMenu(before?.source?.pdf);
@@ -266,11 +277,20 @@ if (runs("library")) {
     }
     console.log(`library: ${notices.length} notices about hours${writeJson("library.json", { source: "https://www.lib.uom.gr/", notices }) ? "" : " (no change)"}`);
   } catch (err) {
-    guard("library", err);
+    // lib.uom.gr isn't behind uom.gr's firewall, a failure there isn't a block
+    fail("library", err);
   }
 }
 
-if (blocked) console.error("uom.gr started answering with its firewall page, the rest is left as it was");
+// Only a run that asked uom.gr for something can tell whether it still blocks us
+const askedUom = ["menu", "staff", "secretariat", "schedules", "news", "graduation", "clubs"].some(runs);
+if (!resting && askedUom) {
+  if (blocked) {
+    console.error("uom.gr started answering with its firewall page, the rest is left as it was");
+    state.blockedAt = new Date().toISOString();
+  } else delete state.blockedAt;
+  writeJson("state.json", state);
+}
 if (failures.length) {
   console.error(`done with ${failures.length} part(s) failing: ${failures.join(", ")}`);
   process.exitCode = 1;
