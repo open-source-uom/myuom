@@ -23,9 +23,16 @@ concurrency:
 
 jobs:
   scrape:
-    runs-on: ubuntu-latest
+    # uom.gr's firewall turns GitHub's own machines away from the first
+    # request, so this runs on a self-hosted runner on a connection uom.gr lets
+    # through, the one labelled uom-scraper (README, "Running the update")
+    runs-on: [self-hosted, uom-scraper]
     # A normal run takes a few minutes, this only stops one that's stuck
     timeout-minutes: 30
+    # The steps are bash, also on a Windows runner (Git Bash)
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
@@ -41,8 +48,12 @@ jobs:
       # whatever a part didn't manage to refresh and reuses translations & posts
       - name: Check out gh-pages
         run: |
+          # A self-hosted runner keeps its folder between runs, clear last run's checkout
+          rm -rf pages
+          git worktree prune
+          git branch -D gh-pages 2>/dev/null || true
           if git ls-remote --exit-code --heads origin gh-pages; then
-            git fetch --depth 1 origin gh-pages
+            git fetch --depth 1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
             git worktree add pages origin/gh-pages
           else
             git worktree add --orphan -b gh-pages pages
