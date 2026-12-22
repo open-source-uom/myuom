@@ -11,8 +11,8 @@ export const CLUBS_PAGE = `${BASE}/foithtika`;
 // The same list also has the alumni registry form, which isn't a club
 const NOT_A_CLUB = /alumni|μητρώο αποφοίτων/i;
 
-export async function listClubs() {
-  const root = parse(await getHtml(CLUBS_PAGE));
+export function parseClubList(html) {
+  const root = parse(html);
   const heading = root.querySelectorAll("h6").find((h) => clean(h.text) === "Δικτυώσου");
   if (!heading) throw new Error("clubs: no Δικτυώσου list on /foithtika");
 
@@ -26,13 +26,14 @@ export async function listClubs() {
   return clubs;
 }
 
+export const listClubs = async () => parseClubList(await getHtml(CLUBS_PAGE));
+
 const SOCIAL = /insta(gram)?\b|facebook|linkedin|twitter|youtube|tiktok|discord/i;
 
 export const isUomPage = (url) => new URL(url).hostname === "www.uom.gr";
 
-export async function readClubPage(url) {
-  const root = parse(await getHtml(url));
-  const content = contentOf(root);
+export function parseClubPage(html, url) {
+  const content = contentOf(parse(html));
 
   // Some pages write in <p>, others in lines with <br>, so go by the text's lines.
   // Lines that are just a link or an email are shown as buttons instead
@@ -62,3 +63,5 @@ export async function readClubPage(url) {
     links: [...new Set(links)],
   };
 }
+
+export const readClubPage = async (url) => parseClubPage(await getHtml(url), url);

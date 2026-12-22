@@ -190,16 +190,20 @@ export async function parseMenuPdf(bytes) {
   return { week: { from: iso(from), to: iso(to) }, hours, days };
 }
 
-// null when the page still has the PDF we read last time
-export async function scrapeMenu(knownPdf) {
-  const root = parse(await getHtml(MENU_PAGE));
+// The PDF linked on the weekly menu page, null when there's none
+export function menuPdfLink(html) {
+  const root = parse(html);
   const link = (root.querySelector("main") ?? root)
     .querySelectorAll("a")
     .map((a) => a.getAttribute("href") ?? "")
     .find((href) => /\/assets\/site\/public\/.+\.pdf$/i.test(href));
-  if (!link) throw new Error("menu: no PDF on the weekly menu page");
+  return link ? absolute(link, MENU_PAGE) : null;
+}
 
-  const pdf = absolute(link, MENU_PAGE);
+// null when the page still has the PDF we read last time
+export async function scrapeMenu(knownPdf) {
+  const pdf = menuPdfLink(await getHtml(MENU_PAGE));
+  if (!pdf) throw new Error("menu: no PDF on the weekly menu page");
   if (pdf === knownPdf) return null;
   const { bytes } = await getFile(pdf);
   return { source: { page: MENU_PAGE, pdf }, ...(await parseMenuPdf(bytes)) };

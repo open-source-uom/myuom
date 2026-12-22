@@ -20,13 +20,15 @@ export const contentOf = (root) =>
 // Every department page has its own menu on the side, that's where the staff
 // and schedule pages are linked from. Reading them from there means we follow
 // the department when it moves a page (ba makes a new one every semester).
-export async function loadDepartment(code) {
-  const html = await getHtml(`${BASE}/${code}`);
-  const links = parse(html)
+export const departmentLinks = (html, code) =>
+  parse(html)
     .querySelectorAll("a")
     .map((a) => ({ href: a.getAttribute("href") ?? "", text: clean(a.text) }))
     .filter((l) => l.text && l.href.startsWith(`${BASE}/${code}/`));
-  return { code, links, html };
+
+export async function loadDepartment(code) {
+  const html = await getHtml(`${BASE}/${code}`);
+  return { code, links: departmentLinks(html, code), html };
 }
 
 const years = (text) => (text.match(/20\d\d/g) ?? []).map(Number);

@@ -64,30 +64,16 @@ export function parseStaffPage(html) {
   return { groups, people };
 }
 
-const englishPage = (html) =>
+// The link behind the flag on the Greek page
+export const englishPageOf = (html) =>
   parse(html)
     .querySelectorAll("a")
     .find((a) => a.querySelector('img[alt="English"]'))
     ?.getAttribute("href");
 
-export async function scrapeStaff(dep) {
-  const page = pickLink(dep, /^(ακαδημαϊκό προσωπικό|μέλη δεπ)$/i);
-  if (!page) throw new Error(`staff: no staff page linked on /${dep.code}`);
-
-  const html = await getHtml(page);
-  const el = parseStaffPage(html);
-  if (!el.people.length) throw new Error(`staff: no one listed on ${page}`);
-
-  let en = { groups: [], people: [] };
-  const enPage = englishPage(html);
-  if (enPage) {
-    try {
-      en = parseStaffPage(await getHtml(enPage));
-    } catch (err) {
-      if (err.name === "BlockedError") throw err;
-      console.warn(`staff: no English page for ${dep.code}, keeping Greek only (${err.message})`);
-    }
-  }
+// One entry per person from the Greek page, with the English names & ranks
+// from the English one (`en` can be empty, then they stay in Greek)
+export function mergeStaff(el, en) {
   // Both pages have the same tables in the same order
   const sameTables = en.groups.length === el.groups.length;
   const label = (table) => ({
@@ -116,6 +102,26 @@ export async function scrapeStaff(dep) {
     current.photo ??= p.photo;
     bySlug.set(p.slug, current);
   }
+  return [...bySlug.values()];
+}
 
-  return { source: page, members: [...bySlug.values()] };
+export async function scrapeStaff(dep) {
+  const page = pickLink(dep, /^(ακαδημαϊκό προσωπικό|μέλη δεπ)$/i);
+  if (!page) throw new Error(`staff: no staff page linked on /${dep.code}`);
+
+  const html = await getHtml(page);
+  const el = parseStaffPage(html);
+  if (!el.people.length) throw new Error(`staff: no one listed on ${page}`);
+
+  let en = { groups: [], people: [] };
+  const enPage = englishPageOf(html);
+  if (enPage) {
+    try {
+      en = parseStaffPage(await getHtml(enPage));
+    } catch (err) {
+      if (err.name === "BlockedError") throw err;
+      console.warn(`staff: no English page for ${dep.code}, keeping Greek only (${err.message})`);
+    }
+  }
+  return { source: page, members: mergeStaff(el, en) };
 }

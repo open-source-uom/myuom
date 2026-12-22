@@ -21,9 +21,9 @@ const KINDS = {
 const NOT_A_SCHEDULE = /κάτοψη|φεκ|οδηγ|κανονισμ|αίτηση/i;
 
 // Some pages still list a schedule from years ago at the top
-const isOld = (title) => {
+const isOld = (title, year) => {
   const years = (title.match(/20\d\d/g) ?? []).map(Number);
-  return years.length > 0 && Math.max(...years) < new Date().getFullYear() - 1;
+  return years.length > 0 && Math.max(...years) < year - 1;
 };
 
 // A Sheet link becomes the link to the same sheet as a PDF
@@ -43,7 +43,8 @@ const fileTitle = (url) =>
     .replace(/\.pdf$/i, "")
     .replace(/_/g, " ");
 
-export function findDocuments(html, pageUrl) {
+// `year` is this year, what counts as old goes by it
+export function findDocuments(html, pageUrl, year = new Date().getFullYear()) {
   const content = contentOf(parse(html));
   const seen = new Set();
   const docs = [];
@@ -56,7 +57,7 @@ export function findDocuments(html, pageUrl) {
     if (!isPdf && !isSheet) continue;
 
     const text = clean(a.text);
-    if (NOT_A_SCHEDULE.test(text) || NOT_A_SCHEDULE.test(decodeURI(url)) || isOld(text)) continue;
+    if (NOT_A_SCHEDULE.test(text) || NOT_A_SCHEDULE.test(decodeURI(url)) || isOld(text, year)) continue;
     const pdf = isSheet ? sheetAsPdf(url) : url;
     if (!pdf || seen.has(pdf)) continue;
     seen.add(pdf);

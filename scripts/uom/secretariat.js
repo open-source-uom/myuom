@@ -13,18 +13,21 @@ const CELL = "\u241F";
 // uom.gr writes emails as "daisecr <icon> uom.edu.gr" so bots can't read them
 const joinEmails = (line) => line.replace(/\b([a-z0-9._-]+)\s+((?:[a-z0-9-]+\.)*uom\.(?:edu\.)?gr)\b/gi, "$1@$2");
 
-export async function scrapeSecretariat(dep) {
-  const page = pickLink(dep, /^γραμματεία( τμήματος)?$/i);
-  if (!page) throw new Error(`secretariat: no secretariat page linked on /${dep.code}`);
-
-  const root = parse((await getHtml(page)).replace(/<\/t[dh]>/gi, `${CELL}$&`));
-  const content = contentOf(root);
+export function parseSecretariat(html) {
+  const content = contentOf(parse(html.replace(/<\/t[dh]>/gi, `${CELL}$&`)));
   const title = clean(content.querySelector("h2")?.text ?? "");
-  const lines = content.structuredText
+  return content.structuredText
     .split("\n")
     .map((line) => line.split(CELL).map(clean).filter(Boolean).join(" · "))
     .map((line) => joinEmails(line))
     .filter((line) => line && line !== title);
+}
+
+export async function scrapeSecretariat(dep) {
+  const page = pickLink(dep, /^γραμματεία( τμήματος)?$/i);
+  if (!page) throw new Error(`secretariat: no secretariat page linked on /${dep.code}`);
+
+  const lines = parseSecretariat(await getHtml(page));
   if (!lines.length) throw new Error(`secretariat: nothing on ${page}`);
 
   return { source: page, lines };

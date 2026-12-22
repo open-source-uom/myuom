@@ -9,8 +9,8 @@ import { clean } from "./departments.js";
 export const LIBRARY_PAGE = "https://www.lib.uom.gr/index.php/el/";
 const ABOUT_HOURS = /ωράρι|λειτουργ/i;
 
-export async function listHoursNotices() {
-  return parse(await getHtml(LIBRARY_PAGE))
+export function parseHoursNotices(html) {
+  return parse(html)
     .querySelectorAll(".allmode-item")
     .map((item) => item.querySelector("a"))
     .filter((a) => a && ABOUT_HOURS.test(a.text))
@@ -20,8 +20,10 @@ export async function listHoursNotices() {
     });
 }
 
-export async function readNotice(url) {
-  const root = parse(await getHtml(url));
+export const listHoursNotices = async () => parseHoursNotices(await getHtml(LIBRARY_PAGE));
+
+export function parseNotice(html, url) {
+  const root = parse(html);
   const body = root.querySelector(".itemFullText") ?? root.querySelector(".itemIntroText") ?? root.querySelector(".itemBody");
   if (!body) throw new Error(`library: no text on ${url}`);
   return {
@@ -33,3 +35,5 @@ export async function readNotice(url) {
       .map((src) => absolute(src, url)),
   };
 }
+
+export const readNotice = async (url) => parseNotice(await getHtml(url), url);

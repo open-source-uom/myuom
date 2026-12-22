@@ -19,11 +19,15 @@ export const GRADUATION_PAGES = {
 };
 const KEEP_POSTS = 5;
 
-export async function readGraduationPage(code) {
-  const source = GRADUATION_PAGES[code];
-  if (!source) throw new Error(`graduation: no page for ${code}`);
-  const html = await getHtml(source);
+// A list of posts when the page is one, otherwise the page itself
+export function parseGraduationPage(html, source) {
   const posts = parseNewsList(html, source);
   if (posts.length) return { source, posts: posts.slice(0, KEEP_POSTS), page: null };
   return { source, posts: [], page: postFromHtml(html, source) };
+}
+
+export async function readGraduationPage(code) {
+  const source = GRADUATION_PAGES[code];
+  if (!source) throw new Error(`graduation: no page for ${code}`);
+  return parseGraduationPage(await getHtml(source), source);
 }
