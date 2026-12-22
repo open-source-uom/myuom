@@ -30,6 +30,7 @@ export default {
   mesimeriano: "Lunch:",
   weekdays: "Weekdays",
   weekendsAndHolidays: "Weekends and national holidays",
+  everyDay: "Every day",
   vradino: "Dinner:",
   olesOiMeres: "Days",
   monday: "MONDAY",

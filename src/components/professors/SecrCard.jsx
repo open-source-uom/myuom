@@ -52,7 +52,10 @@ import {
 import { useTranslation } from 'react-i18next';
 // import { EmailIcon } from "@chakra-ui/icons";
 import i18n from "../../i18n";
-export default function SecrCard({ data }) {
+// Splits a line around emails so they can be tapped
+const EMAIL = /([\w.-]+@[\w-]+(?:\.[\w-]+)+)/;
+
+export default function SecrCard({ data, lines }) {
 
   const { isOpen, onOpen, onClose } = useDisclosure();
   return (
@@ -99,57 +102,38 @@ export default function SecrCard({ data }) {
           </AccordionButton>
         </Flex>
         <AccordionPanel bgColor="transparent" pb={5} textAlign="center">
-          <Flex direction="column" alignItems="start" fontFamily="Syne">
-            <Text as="span" fontWeight="bold">
-              {i18n.t("tilefono")}&nbsp;
-              <Text fontWeight="normal" as="span">
-                {data.tel}
-              </Text>
-            </Text>
-
-            <Text as="span" fontWeight="bold">
-              {i18n.t("email")}&nbsp;
-              <Text fontWeight="normal" as="span">
-                {data.email}
-              </Text>
-            </Text>
-            <Flex
-              direction="row"
-              alignItems="center"
-              gap={4}
-              marginTop="2rem"
-              fontWeight="bold"
-              textAlign="left"
-              fontFamily="Syne"
-              fontSize={{ sm: 16, md: 18, lg: 20 }}
-              onClick={(e) => {
-                window.open(data.link);
-              }}
-            >
-              <span>{i18n.t("istoselidaGrammateias")}</span>
-              <Box w={{ sm: "16px", lg: "18px" }}>
-                <svg
-                  className="stroke-svg home-svg"
-                  width="100%"
-                  viewBox="0 0 11 11"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M1 5.66666H10.0575"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    stroke={useColorModeValue("black", "#f3f3f3")}
-                  />
-                  <path
-                    d="M5.52881 0.999985L10.0575 5.66665L5.52881 10.3333"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    stroke={useColorModeValue("black", "#f3f3f3")}
-                  />
-                </svg>
-              </Box>
-            </Flex>
+          <Flex direction="column" alignItems="start" fontFamily="Syne" gap={1} textAlign="left">
+            {lines ? (
+              // As the secretariat writes it on its page on uom.gr
+              lines.map((line, index) => (
+                <Text key={index}>
+                  {line.split(EMAIL).map((part, i) =>
+                    EMAIL.test(part) ? (
+                      <Text as="a" href={`mailto:${part}`} key={i} textDecoration="underline">
+                        {part}
+                      </Text>
+                    ) : (
+                      part
+                    )
+                  )}
+                </Text>
+              ))
+            ) : (
+              <>
+                <Text as="span" fontWeight="bold">
+                  {i18n.t("tilefono")}&nbsp;
+                  <Text fontWeight="normal" as="span">
+                    {data.tel}
+                  </Text>
+                </Text>
+                <Text as="span" fontWeight="bold">
+                  {i18n.t("email")}&nbsp;
+                  <Text fontWeight="normal" as="span">
+                    {data.email}
+                  </Text>
+                </Text>
+              </>
+            )}
           </Flex>
         </AccordionPanel>
       </AccordionItem>

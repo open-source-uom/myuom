@@ -43,8 +43,11 @@ import ClosedDueToHoliday from "../components/restaurant/ClosedDueToHoliday";
 import TodaysMenu from "../components/restaurant/TodaysRestaurantMenu";
 import i18n from "../../src/i18n";
 import { useWeeklyRestaurantMenu, useScrollToTopOnLoad } from "../hooks";
+import { useUomData } from "../hooks/useUomData";
+import DataState from "../components/DataState";
 export default function RestauranPage() {
   const weeklyRestaurantMenu = useWeeklyRestaurantMenu();
+  const { loading, failed } = useUomData("restaurant");
   const { isClosedforBreak, reason,nextOpenDate } = ClosedDueToHoliday();
   useScrollToTopOnLoad();
 
@@ -53,6 +56,7 @@ export default function RestauranPage() {
       <Box w={{ sm: "90%", md: "70%", lg: "40%", "2xl": "30%", "3xl": "25%" }}>
         <Schedule />
       </Box>
+      <DataState loading={loading} failed={failed} />
       {!isClosedforBreak &&(
       <Box w="100%">
         <TodaysMenu />
@@ -78,9 +82,9 @@ export default function RestauranPage() {
           </Text>
         </Box>
         <Accordion allowToggle>
-          {weeklyRestaurantMenu.map((dailyFoodMenu) => {
+          {weeklyRestaurantMenu?.days.map((dailyFoodMenu) => {
             return (
-              <Menu dailyFoodMenu={dailyFoodMenu} key={dailyFoodMenu.day} />
+              <Menu dailyFoodMenu={dailyFoodMenu} key={dailyFoodMenu.date} />
             );
           })}
         </Accordion>

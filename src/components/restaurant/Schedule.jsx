@@ -50,12 +50,24 @@ ModalCloseButton,
 useDisclosure,
 } from "@chakra-ui/react";
 import { InfoOutlineIcon } from "@chakra-ui/icons";
-import { schedule, holidays } from "../../assets/data/RestaurantSchedule";
+import { holidays } from "../../assets/data/RestaurantSchedule";
+import { useRestaurant } from "../../hooks/useTodaysMenu";
 import TimeTable from "./TimeTable";
 import i18n from "../../i18n";
 import { useState, useEffect } from "react";
 import ClosedDueToHoliday from "./ClosedDueToHoliday";
+// Hours come from the weekly menu PDF, which gives one set for every day,
+// so the box shows once they're in
 function Schedule() {
+  const restaurant = useRestaurant();
+  return restaurant ? <OpeningHours restaurantHours={restaurant.hours} /> : null;
+}
+
+function OpeningHours({ restaurantHours }) {
+const schedule = {
+  weekdays: restaurantHours,
+  weekendsAndHolidays: restaurantHours,
+};
 const [isRestaurantOpen, setIsRestaurantOpen] = useState(false);
 const { isOpen, onOpen, onClose } = useDisclosure();
 const { isClosedforBreak, reason,nextOpenDate } = ClosedDueToHoliday();
@@ -254,15 +266,9 @@ return (
           gap="24px"
         >
           <TimeTable
-            title="weekdays"
-            entries={schedule.weekdays}
-            activeCategory={nextTimeInfo.activeCategory}
-            activeMeal={nextTimeInfo.activeMeal}
-          />
-          <TimeTable
-            title="weekendsAndHolidays"
-            entries={schedule.weekendsAndHolidays}
-            activeCategory={nextTimeInfo.activeCategory}
+            title="everyDay"
+            entries={restaurantHours}
+            activeCategory={nextTimeInfo.activeCategory ? "everyDay" : null}
             activeMeal={nextTimeInfo.activeMeal}
           />
         </ModalBody>

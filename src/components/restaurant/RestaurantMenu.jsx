@@ -51,6 +51,8 @@ import {
 
 import i18n from "../../i18n";
 
+const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+
 function Menu({ dailyFoodMenu }) {
   return (
     <Box
@@ -85,7 +87,8 @@ function Menu({ dailyFoodMenu }) {
             justifyContent="start"
             fontWeight="bold"
             fontSize={{ sm: 14, md: 16, lg: 18 }}>
-            {dailyFoodMenu.day}
+            {i18n.t(WEEKDAYS[dailyFoodMenu.weekday])}{" "}
+            {dailyFoodMenu.date.split("-").reverse().slice(0, 2).join("/")}
           </Text>
           <AccordionIcon />
         </AccordionButton>
@@ -133,13 +136,11 @@ function Menu({ dailyFoodMenu }) {
                 </AccordionButton>
                 <AccordionPanel pb={4}>
                   <List spacing={2}>
-                    {Object.values([
-                      ...dailyFoodMenu.gevmaKirios,
-                      ...dailyFoodMenu.gevmaEidiko,
-                      ...dailyFoodMenu.gevmaGarnitoura,
-                      ...dailyFoodMenu.gevmaSalata,
-                      ...dailyFoodMenu.gevmaEpidorpio,
-                    ]).map((val, index) =>
+                    {[
+                      ...dailyFoodMenu.lunch.main,
+                      ...dailyFoodMenu.lunch.salad,
+                      ...dailyFoodMenu.lunch.dessert,
+                    ].map((val, index) =>
                       val ? (
                         <ListItem key={index}>
                           <Text
@@ -200,13 +201,11 @@ function Menu({ dailyFoodMenu }) {
                 </AccordionButton>
                 <AccordionPanel pb={4}>
                   <List spacing={2}>
-                    {Object.values([
-                      ...dailyFoodMenu.deipnoKirios,
-                      ...dailyFoodMenu.deipnoEidiko,
-                      ...dailyFoodMenu.deipnoGarnitoura,
-                      ...dailyFoodMenu.deipnoSalata,
-                      ...dailyFoodMenu.deipnoEpidorpio,
-                    ]).map((val, index) =>
+                    {[
+                      ...dailyFoodMenu.dinner.main,
+                      ...dailyFoodMenu.dinner.salad,
+                      ...dailyFoodMenu.dinner.dessert,
+                    ].map((val, index) =>
                       val ? (
                         <ListItem key={index}>
                           <Text

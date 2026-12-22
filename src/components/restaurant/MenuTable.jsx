@@ -8,11 +8,12 @@ import {
 } from "@chakra-ui/react";
 import i18n from "../../i18n";
 
-function MenuTable({ title, fullMenu, isActive }) {
+function MenuTable({ title, fullMenu, isActive, isLunch = true }) {
 
-  const [activeMeal, setActiveMeal] = useState(i18n.t('lunch'));
+  // Open on the meal that's coming up
+  const [activeMeal, setActiveMeal] = useState(i18n.t(isLunch ? 'lunch' : 'dinner'));
 
-  const[foodMenu,setFoodMenu]=useState(fullMenu.gevma.foodMenu);
+  const[foodMenu,setFoodMenu]=useState(isLunch ? fullMenu.gevma.foodMenu : fullMenu.deipno.foodMenu);
   
   return (
     <Flex flexDir="column" alignItems="center"  w={{sm: "98%", md: "98%", lg: "94%", "2xl": "78%", "3xl": "64%"}}>

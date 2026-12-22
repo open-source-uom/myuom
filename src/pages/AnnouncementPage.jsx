@@ -36,50 +36,40 @@
 
 */
 
-import { Box, Heading, useToast } from "@chakra-ui/react";
-import { useEffect } from "react";
-import { useNavigate } from "react-router";
-import { useAnnouncementLink, useDepName } from "../hooks";
+import { Accordion, Flex, Text } from "@chakra-ui/react";
+import PostCard from "../components/news/PostCard";
+import DataState from "../components/DataState";
+import { useUomData } from "../hooks/useUomData";
+import { useDepName, useNews, useScrollToTopOnLoad } from "../hooks";
 import i18n from "../i18n";
 
+// The department's newest posts, scraped from its page on uom.gr (news.json)
 export default function AnnouncementsPage() {
-  const { depCode } = useDepName();
-  const toast = useToast();
-  const navigate = useNavigate();
-  const announcementLink = useAnnouncementLink(depCode);
+  useScrollToTopOnLoad();
+  const { depCode, depName } = useDepName();
+  const posts = useNews(depCode);
+  const { loading, failed } = useUomData("news");
 
-  useEffect(() => {
-    if (!depCode) {
-      toast({
-        title: i18n.t("error_title"),
-        description: i18n.t("error_description"),
-        status: "error",
-        duration: 5000,
-        isClosable: true,
-        position: "bottom",
-      });
-    }
-    if (announcementLink) {
-      i18n.language === "en" && announcementLink.englishLink
-          ? window.open(announcementLink.englishLink) 
-          : window.open(announcementLink.link);
-      navigate("/");
-    }
-  }, [depCode]);
   return (
-    <Box>
-      {announcementLink ? (
-        <Heading textAlign="center" marginTop="50px">
-          Ανακατεύθυνση στο τμήμα
-          <a href={announcementLink.link} target="_blank" rel="noreferrer">
-            {announcementLink.code}
-          </a>
-        </Heading>
-      ) : (
-        <Heading textAlign="center" marginTop="50px">
-          Παρακαλώ επιλέξτε τμήμα από τις ρυθμίσεις.
-        </Heading>
-      )}
-    </Box>
+    <Flex direction="column" alignItems="center" px={{ sm: "1rem", lg: 0 }}>
+      <Flex direction="column" alignItems="center" gap={3} w={{ sm: "100%", lg: "65%", xl: "60%" }}>
+        {depName && <Text fontFamily="Syne">{depName}</Text>}
+        <DataState loading={loading} failed={failed} />
+        {!depCode ? (
+          <Text fontFamily="Syne">{i18n.t("error_description")}</Text>
+        ) : loading || failed ? null : !posts.length ? (
+          // A department's posts come in on its turn of the hourly update
+          <Text fontFamily="Syne" textAlign="center">
+            {i18n.t("nothing_yet")}
+          </Text>
+        ) : (
+          <Accordion allowToggle w="100%" display="flex" flexDirection="column" gap={3}>
+            {posts.map((post) => (
+              <PostCard post={post} key={post.id} />
+            ))}
+          </Accordion>
+        )}
+      </Flex>
+    </Flex>
   );
 }

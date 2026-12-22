@@ -14,6 +14,9 @@ myuom-next/
 # production
 dist
 
+# uom.gr data from `npm run scrape`, the published copy lives on the gh-pages branch
+/public/api
+
 # misc
 .DS_Store
 .env.local

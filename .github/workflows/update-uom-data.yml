@@ -1,0 +1,115 @@
+name: Update uom.gr data
+
+# Scrapes the restaurant menu, staff, schedules, news & more from uom.gr
+# (npm run scrape) and publishes them on the gh-pages branch, which GitHub
+# Pages serves at https://open-source-uom.github.io/myuom/api/. The app
+# fetches them from there, so nothing here touches main or redeploys the app.
+#
+# Pages has to be turned on once: Settings > Pages > Deploy from a branch >
+# gh-pages, / (root).
+on:
+  schedule:
+    # Once a day, 07:15 in Greece (08:15 in summer). A run does only what's due:
+    # the menu & news every day, the rest (schedules, graduation, secretariats,
+    # clubs, staff) every week (scripts/uom/due.js)
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+    inputs:
+      now:
+        description: Try uom.gr even if it blocked us in the last 12 hours
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-uom-data
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    # uom.gr's firewall turns GitHub's own machines away from the first
+    # request, so this runs on a self-hosted runner on a connection uom.gr lets
+    # through, the one labelled uom-scraper (README, "Running the update")
+    runs-on: [self-hosted, uom-scraper]
+    # A normal run takes a few minutes, this only stops one that's stuck
+    timeout-minutes: 30
+    # The steps are bash, also on a Windows runner (Git Bash)
+    defaults:
+      run:
+        shell: bash
+    # The runner keeps its folder between runs, and its disk can be as small &
+    # slow as a Pi's SD card, so node_modules & the gh-pages checkout are kept
+    # and only what changed gets written
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+
+      # Node is downloaded once and reused, a newer 20.x isn't fetched every run
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+
+      - name: Install, only when the dependencies changed
+        run: |
+          want="$(node --version) $(sha256sum package-lock.json | cut -d' ' -f1)"
+          if [ "$(cat node_modules/.installed 2>/dev/null)" = "$want" ]; then
+            echo "node_modules is up to date"
+          else
+            npm ci --no-audit --no-fund
+            npm cache clean --force
+            echo "$want" > node_modules/.installed
+          fi
+
+      # What's published so far is also where the scraper starts from: it keeps
+      # whatever a part didn't manage to refresh and reuses translations & posts
+      - name: Check out gh-pages
+        run: |
+          git worktree prune
+          if git ls-remote --exit-code --heads origin gh-pages; then
+            git fetch --depth 1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+            if [ -e pages/.git ]; then
+              # Last run's checkout, brought up to date in place
+              git -C pages checkout -q --detach origin/gh-pages
+              git -C pages reset -q --hard
+              git -C pages clean -q -fdx
+            else
+              rm -rf pages
+              git worktree prune
+              git worktree add pages origin/gh-pages
+            fi
+          else
+            rm -rf pages
+            git worktree prune
+            git branch -D gh-pages 2>/dev/null || true
+            git worktree add --orphan -b gh-pages pages
+          fi
+
+      # A part that fails keeps the last data, so publish whatever did work
+      - name: Scrape uom.gr
+        id: scrape
+        continue-on-error: true
+        run: npm run scrape -- ${{ inputs.now && '--now' || '' }}
+        env:
+          UOM_OUT: ${{ github.workspace }}/pages/api
+
+      - name: Publish what changed
+        working-directory: pages
+        run: |
+          touch .nojekyll
+          echo "*.pdf binary" > .gitattributes
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the uom.gr data"
+          git push origin HEAD:gh-pages
+
+      - name: Show that part of the scrape failed
+        if: steps.scrape.outcome == 'failure'
+        run: exit 1
