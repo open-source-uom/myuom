@@ -41,6 +41,8 @@ export function postFromHtml(html, url) {
     if (!href || href.startsWith("mailto:")) continue;
     const target = absolute(href, url);
     const name = clean(a.text) || decodeURIComponent(target.split("/").pop());
+    // Posts often link the same file twice, from its name & from a "here"
+    if ([...files, ...links].some((seen) => seen.url === target)) continue;
     if (/\/assets\//.test(target)) files.push({ title: name, url: target });
     else if (/^https?:/.test(target)) links.push({ title: name, url: target });
   }

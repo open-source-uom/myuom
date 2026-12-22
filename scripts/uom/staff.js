@@ -5,7 +5,7 @@
 // be ~200 more requests), so they stay in src/assets/data/professors/offices.js
 
 import { parse } from "node-html-parser";
-import { getHtml } from "./fetch.js";
+import { absolute, getHtml } from "./fetch.js";
 import { clean, contentOf, pickLink } from "./departments.js";
 
 // Former, emeritus & honorary members are listed too, the app only wants who teaches now
@@ -51,7 +51,7 @@ export function parseStaffPage(html) {
       if (!link) continue;
       const email = cells[3] ? clean(cells[3].text).split(" ").filter(Boolean) : [];
       people.push({
-        slug: new URL(link.getAttribute("href")).pathname.replace(/^\/(en\/)?/, ""),
+        slug: new URL(absolute(link.getAttribute("href") ?? "")).pathname.replace(/^\/(en\/)?/, ""),
         table: groups.length - 1,
         isRole: ROLES.test(group),
         name: splitName(link.text),

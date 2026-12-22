@@ -26,6 +26,10 @@ export async function readNotice(url) {
   if (!body) throw new Error(`library: no text on ${url}`);
   return {
     text: body.structuredText.split("\n").map(clean).filter(Boolean),
-    images: body.querySelectorAll("img").map((img) => absolute(img.getAttribute("src") ?? "", url)),
+    images: body
+      .querySelectorAll("img")
+      .map((img) => img.getAttribute("src"))
+      .filter(Boolean)
+      .map((src) => absolute(src, url)),
   };
 }
