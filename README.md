@@ -108,7 +108,7 @@ Some things aren't on uom.gr in a form we can read, so they're still kept by han
 
 uom.gr's firewall turns GitHub's own machines away from the very first request (tried twice on a fork), so the workflow runs on a self-hosted runner instead: any machine that's always on, on a connection uom.gr lets through. A club or university server, a Raspberry Pi, a PC at home. Not a cloud server, those get turned away the same way.
 
-1. The machine needs git 2.42 or newer and bash (Git for Windows comes with it). Node is set up by the workflow itself.
+1. The machine needs git 2.42 or newer, bash (Git for Windows comes with it) and about 1 GB of disk. Node is set up by the workflow itself, and the workflow keeps `node_modules` & its `gh-pages` checkout between runs, reinstalling only when `package-lock.json` changes, so a run writes very little (fine for a Pi's SD card).
 2. Settings > Actions > Runners > New self-hosted runner (needs admin on the repo) and run the commands GitHub shows there. When `config` asks for labels add `uom-scraper`, it's the label the workflow asks for. Then install it as a service so it starts with the machine (`sudo ./svc.sh install` & `sudo ./svc.sh start` on Linux, `--runasservice` when configuring on Windows).
 3. Run `Update uom.gr data` once by hand from the Actions tab to check it, the hourly runs take it from there.
 
