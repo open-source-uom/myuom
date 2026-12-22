@@ -8,6 +8,8 @@ export const BASE = "https://www.uom.gr";
 const USER_AGENT =
   "myUoM data updater (+https://github.com/open-source-uom/myuom)";
 const DELAY_MS = Number(process.env.UOM_DELAY_MS ?? 8000);
+// Node would wait minutes on a connection that hangs, the hourly run can't
+const TIMEOUT_MS = 60 * 1000;
 
 export class BlockedError extends Error {
   constructor(url, what = "with its firewall page") {
@@ -33,10 +35,12 @@ async function get(url) {
     res = await fetch(url, {
       headers: { "User-Agent": USER_AGENT, "Accept-Language": "el,en" },
       redirect: "follow",
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
   } catch (err) {
-    // When it's had enough it also just drops the connection
-    if (new URL(url).hostname.endsWith("uom.gr")) throw new BlockedError(url, `by dropping the connection (${err.cause?.code ?? err.message})`);
+    // When it's had enough it also just drops the connection, or stops answering
+    if (new URL(url).hostname.endsWith("uom.gr"))
+      throw new BlockedError(url, err.name === "TimeoutError" ? "with nothing for a minute" : `by dropping the connection (${err.cause?.code ?? err.message})`);
     throw err;
   }
   if (!res.ok) throw new Error(`${res.status} on ${url}`);
