@@ -29,7 +29,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,md}\"",
-    "scrape": "node scripts/uom/index.js"
+    "scrape": "node scripts/uom/index.js",
+    "test": "node --test scripts/uom/test/*.test.js"
   },
   "type": "module",
   "repository": {
