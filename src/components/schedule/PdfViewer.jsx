@@ -15,6 +15,18 @@ const loadPdfjs = async () => {
 
 const ZOOMS = [1, 1.5, 2, 3];
 
+// Phones, Safari above all, only give canvases so much memory and draw blank
+// pages past it. The pages share a budget, so at the highest zooms they come
+// out a bit less sharp instead
+const MAX_PAGE_PIXELS = 8e6;
+const ALL_PAGES_PIXELS = 32e6;
+
+// Safari keeps a canvas' memory until it's resized, even after it's gone
+const free = (canvas) => {
+  canvas.width = 0;
+  canvas.height = 0;
+};
+
 // The closest element that scrolls up & down, the page itself if none
 const scrollParent = (el) => {
   for (let node = el.parentElement; node; node = node.parentElement) {
@@ -60,19 +72,22 @@ export default function PdfViewer({ url }) {
   useEffect(() => {
     const width = wrapper.current.clientWidth - 16;
     let cancelled = false;
-    let doc = null;
+    let task = null;
+    const canvases = [];
     setState("loading");
 
     (async () => {
       try {
         const { getDocument } = await loadPdfjs();
-        doc = await getDocument(url).promise;
-        const canvases = [];
+        if (cancelled) return;
+        task = getDocument(url);
+        const doc = await task.promise;
+        const perPage = Math.min(MAX_PAGE_PIXELS, ALL_PAGES_PIXELS / doc.numPages);
         for (let n = 1; n <= doc.numPages; n++) {
           const page = await doc.getPage(n);
           const cssWidth = width * ZOOMS[zoom];
           const viewport = page.getViewport({ scale: cssWidth / page.getViewport({ scale: 1 }).width });
-          const ratio = window.devicePixelRatio || 1;
+          const ratio = Math.min(window.devicePixelRatio || 1, Math.sqrt(perPage / (viewport.width * viewport.height)));
           const canvas = document.createElement("canvas");
           canvas.width = Math.floor(viewport.width * ratio);
           canvas.height = Math.floor(viewport.height * ratio);
@@ -81,14 +96,15 @@ export default function PdfViewer({ url }) {
           canvas.style.display = "block";
           canvas.style.background = "white";
           canvas.style.marginBottom = "8px";
+          canvases.push(canvas);
           await page.render({
             canvasContext: canvas.getContext("2d"),
             viewport,
             transform: ratio === 1 ? null : [ratio, 0, 0, ratio, 0, 0],
           }).promise;
           if (cancelled) return;
-          canvases.push(canvas);
         }
+        [...pages.current.children].forEach(free);
         pages.current.replaceChildren(...canvases);
         setState("ready");
       } catch (err) {
@@ -99,9 +115,11 @@ export default function PdfViewer({ url }) {
       }
     })();
 
+    // Another file or zoom: stop this one and drop what it drew but never showed
     return () => {
       cancelled = true;
-      doc?.destroy();
+      task?.destroy();
+      canvases.filter((canvas) => !canvas.isConnected).forEach(free);
     };
   }, [url, zoom]);
 
