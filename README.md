@@ -84,7 +84,7 @@ The restaurant menu, academic staff, secretariats, schedules, announcements, gra
 | File | What's in it | Read from |
 | --- | --- | --- |
 | `api/restaurant.json` | menu of the week (dishes in Greek & English), opening hours | the weekly menu PDF of Student Care |
-| `api/staff.json` | academic staff per department, names in Greek & English | each department's staff page |
+| `api/staff.json` | academic, lab & special teaching staff (ΕΔΙΠ, ΕΕΠ) per department, names in Greek & English | each department's staff pages |
 | `api/schedules.json` | newest course & exam schedules per department | each department's schedule pages |
 | `api/news.json` | each department's 10 newest posts, with their text & files | each department's home page & the posts |
 | `api/secretariats.json` | each secretariat's hours, phones & email, as written on its page | each department's secretariat page |
