@@ -95,11 +95,11 @@ export default function Header() {
               as="button"
               onClick={goToHomePage}
               cursor="pointer"
-              aria-label={i18n.t("home_page") || "Home Page"}
+              aria-label={i18n.t("go_to_homepage")}
             >
               <Image
                 src={myUOMLogo}
-                alt="University of Macedonia Logo"
+                alt="myUoM"
                 w={{ sm: "40px", xl: "60px" }}
               />
             </Box>
