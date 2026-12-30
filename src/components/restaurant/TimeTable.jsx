@@ -23,7 +23,7 @@ function TimeTable({ title, entries, activeCategory, activeMeal }) {
         py="12px"
         bg="#0050E00F"
         fontWeight="500"
-        fontSize="18px"
+        fontSize="1.125rem"
       >
         {i18n.t(title)}
       </Flex>

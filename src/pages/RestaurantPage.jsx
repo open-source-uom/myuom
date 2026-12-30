@@ -76,7 +76,7 @@ export default function RestauranPage() {
             justifyContent="start"
             fontWeight="bold"
             fontFamily="Syne"
-            fontSize={{ sm: 20, md: 24, lg: 26 }}
+            fontSize={{ sm: "1.25rem", md: "1.5rem", lg: "1.625rem" }}
           >
             {i18n.t("olesOiMeres")}
           </Text>

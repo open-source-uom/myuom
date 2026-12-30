@@ -91,7 +91,7 @@ export default function HomePage() {
           <Heading
             gridColumnStart={1}
             gridColumnEnd={3}
-            fontSize={{ sm: 11.95, md: 16, lg: 26, xl: 32 }}
+            fontSize={{ sm: "0.747rem", md: "1rem", lg: "1.625rem", xl: "2rem" }}
             w="100%"
             fontWeight={500}
             fontFamily="Syne"

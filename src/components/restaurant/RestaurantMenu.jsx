@@ -86,7 +86,7 @@ function Menu({ dailyFoodMenu }) {
             alignItems="center"
             justifyContent="start"
             fontWeight="bold"
-            fontSize={{ sm: 14, md: 16, lg: 18 }}>
+            fontSize={{ sm: "0.875rem", md: "1rem", lg: "1.125rem" }}>
             {i18n.t(WEEKDAYS[dailyFoodMenu.weekday])}{" "}
             {dailyFoodMenu.date.split("-").reverse().slice(0, 2).join("/")}
           </Text>
@@ -129,7 +129,7 @@ function Menu({ dailyFoodMenu }) {
                     justifyContent="start"
                     fontWeight="bold"
                     fontFamily="Syne"
-                    fontSize={{ sm: 14, md: 16, lg: 18 }}>
+                    fontSize={{ sm: "0.875rem", md: "1rem", lg: "1.125rem" }}>
                     {i18n.t("gevma")}
                   </Text>
                   <AccordionIcon />
@@ -151,7 +151,7 @@ function Menu({ dailyFoodMenu }) {
                             justifyContent="center"
                             fontWeight="bold"
                             fontFamily="Syne"
-                            fontSize={{ sm: 14, md: 16, lg: 18 }}>
+                            fontSize={{ sm: "0.875rem", md: "1rem", lg: "1.125rem" }}>
                             {val}
                           </Text>
                         </ListItem>
@@ -194,7 +194,7 @@ function Menu({ dailyFoodMenu }) {
                     justifyContent="start"
                     fontWeight="bold"
                     fontFamily="Syne"
-                    fontSize={{ sm: 14, md: 16, lg: 18 }}>
+                    fontSize={{ sm: "0.875rem", md: "1rem", lg: "1.125rem" }}>
                     {i18n.t("deipno")}
                   </Text>
                   <AccordionIcon />
@@ -216,7 +216,7 @@ function Menu({ dailyFoodMenu }) {
                             justifyContent="center"
                             fontWeight="bold"
                             fontFamily="Syne"
-                            fontSize={{ sm: 14, md: 16, lg: 18 }}>
+                            fontSize={{ sm: "0.875rem", md: "1rem", lg: "1.125rem" }}>
                             {val}
                           </Text>
                         </ListItem>

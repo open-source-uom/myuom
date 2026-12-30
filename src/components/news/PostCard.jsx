@@ -25,7 +25,7 @@ export default function PostCard({ post }) {
             <Text fontSize="sm" opacity={0.7}>
               {formatDate(post.date)}
             </Text>
-            <Text fontWeight="bold" fontSize={{ sm: 14, md: 16, lg: 18 }}>
+            <Text fontWeight="bold" fontSize={{ sm: "0.875rem", md: "1rem", lg: "1.125rem" }}>
               {post.title}
             </Text>
           </Flex>

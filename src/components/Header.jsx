@@ -126,7 +126,7 @@ export default function Header() {
             gap={1}
           >
             <Heading
-              fontSize={{ sm: 32, lg: 34 }}
+              fontSize={{ sm: "2rem", lg: "2.125rem" }}
               color={useColorModeValue("black", "#f3f3f3")}
               fontWeight={500}
               fontFamily="Syne"

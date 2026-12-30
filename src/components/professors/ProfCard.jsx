@@ -109,7 +109,7 @@ export default function ProfCard({ prof }) {
               alignItems="center"
               justifyContent="start"
               fontWeight="bold"
-              fontSize={{ sm: 14, md: 16, lg: 18 }}
+              fontSize={{ sm: "0.875rem", md: "1rem", lg: "1.125rem" }}
               textTransform={"capitalize"}
             >
               {prof.fname} {prof.lname}
@@ -185,7 +185,7 @@ export default function ProfCard({ prof }) {
               fontWeight="bold"
               textAlign="left"
               fontFamily="Syne"
-              fontSize={{ sm: 16, md: 18, lg: 20 }}
+              fontSize={{ sm: "1rem", md: "1.125rem", lg: "1.25rem" }}
               onClick={(e) => {
                 window.open(`mailto:${prof.email}`);
               }}

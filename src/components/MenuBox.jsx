@@ -163,7 +163,7 @@ export default function MenuBox({ category }) {
         </Box>
       </Flex>
       <Heading
-        fontSize={{ sm: 11.95, md: 16, lg: 26, xl: 32 }}
+        fontSize={{ sm: "0.747rem", md: "1rem", lg: "1.625rem", xl: "2rem" }}
         color="#f3f3f3"
         w="100%"
         fontWeight={500}

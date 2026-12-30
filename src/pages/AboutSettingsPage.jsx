@@ -68,22 +68,22 @@ function AboutSettingsPage() {
       align="center"
       marginTop="1em"
       fontFamily="Syne"
-      fontSize={{ sm: 11.95, md: 16, lg: 26, xl: 32 }}
+      fontSize={{ sm: "0.747rem", md: "1rem", lg: "1.625rem", xl: "2rem" }}
     >
       <Image src={UoMLogo} width="200px" height="200px" />
-      <Text marginTop="1em" marginBottom="2rem" fontSize={{ sm: 26, md: 30, lg: 34, xl: 38 }}>
+      <Text marginTop="1em" marginBottom="2rem" fontSize={{ sm: "1.625rem", md: "1.875rem", lg: "2.125rem", xl: "2.375rem" }}>
         {i18n.t("about_title")}
         <br />
         {i18n.t("about_version")}
       </Text>
-      <Text fontSize={{ sm: 17, md: 21, lg: 26, xl: 30 }}>
+      <Text fontSize={{ sm: "1.0625rem", md: "1.3125rem", lg: "1.625rem", xl: "1.875rem" }}>
         @2025 OpenSourceUoM Team
         <br />
         All rights reserved.
         <br />
         <br />
       </Text>
-      <Text fontSize={{ sm: 17, md: 21, lg: 26, xl: 30 }}>
+      <Text fontSize={{ sm: "1.0625rem", md: "1.3125rem", lg: "1.625rem", xl: "1.875rem" }}>
         {i18n.t("about_find_us_on_socials")}
       </Text>
       <Box paddingTop="10px">
@@ -117,7 +117,7 @@ function AboutSettingsPage() {
         />
       </Box>
       <Text
-        fontSize={{ sm: 15, md: 18, lg: 23, xl: 27 }}
+        fontSize={{ sm: "0.9375rem", md: "1.125rem", lg: "1.4375rem", xl: "1.6875rem" }}
         textAlign="center"
         mt="2rem"
         mx="2rem"
@@ -130,7 +130,7 @@ function AboutSettingsPage() {
         ))}
       </Accordion>
       <Text
-        fontSize={{ sm: 15, md: 18, lg: 23, xl: 27 }}
+        fontSize={{ sm: "0.9375rem", md: "1.125rem", lg: "1.4375rem", xl: "1.6875rem" }}
         textAlign="center"
         mt="2rem"
         mx="2rem"

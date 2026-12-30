@@ -46,7 +46,7 @@ export default function ClubCard({ club }) {
             borderRadius="full"
             bg="white"
           />
-          <Text w="100%" fontWeight="bold" fontSize={{ sm: 14, md: 16, lg: 18 }}>
+          <Text w="100%" fontWeight="bold" fontSize={{ sm: "0.875rem", md: "1rem", lg: "1.125rem" }}>
             {club.name}
           </Text>
           <AccordionIcon />

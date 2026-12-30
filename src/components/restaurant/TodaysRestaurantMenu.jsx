@@ -100,7 +100,7 @@ export default function TodaysMenu() {
             fontWeight="bold"
             marginTop="2rem"
             marginBottom="1rem"
-            fontSize={{ sm: 22, md: 24, lg: 26 }}
+            fontSize={{ sm: "1.375rem", md: "1.5rem", lg: "1.625rem" }}
           >
             {isTomorrow ? i18n.t("avriano") : i18n.t("simerino")}{" "}
             {i18n.t("menou")}

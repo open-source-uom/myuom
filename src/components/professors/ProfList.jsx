@@ -127,7 +127,7 @@ export default function ProfList() {
               alignSelf="start"
               fontFamily="Syne"
               fontWeight="bold"
-              fontSize={{ sm: 18, md: 20, lg: 22 }}
+              fontSize={{ sm: "1.125rem", md: "1.25rem", lg: "1.375rem" }}
               pt="0.5rem"
             >
               {rank}
