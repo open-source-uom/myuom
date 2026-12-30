@@ -90,7 +90,7 @@ export const Categories = [
     page: "RestaurantPage",
   },
   {
-    title: "Student Portal",
+    title: i18n.t("student_portal"),
     iconSVG: <StudentInPCIcon />,
     route: "https://sis-portal.uom.gr",
     span: 1,
