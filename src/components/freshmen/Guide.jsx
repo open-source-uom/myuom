@@ -29,7 +29,7 @@ const Guide = ({ guideContent, onClick }) => {
         <Heading
           paddingLeft={4}
           w="100%"
-          fontSize={{ sm: 18, md: 22, lg: 26, xl: 32 }}
+          fontSize={{ sm: "1.125rem", md: "1.375rem", lg: "1.625rem", xl: "2rem" }}
           color={useColorModeValue("black", "#f3f3f3")}
           fontWeight="mormal"
           fontFamily="Syne"

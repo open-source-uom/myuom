@@ -36,10 +36,13 @@
 
 */
 
-import { Accordion, Flex } from "@chakra-ui/react";
+import { Accordion, Flex, Text } from "@chakra-ui/react";
 import ProfList from "../components/professors/ProfList";
+import { useDepName } from "../hooks";
+import i18n from "../i18n";
 
 function ProfInfoPage() {
+  const { depCode } = useDepName();
   return (
     <Flex
       paddingX={{ sm: "1rem", lg: 0 }}
@@ -47,9 +50,13 @@ function ProfInfoPage() {
       alignItems="start"
       justifyContent="center"
     >
-      <Accordion w={{ sm: "100%", lg: "65%", xl: "60%" }} allowToggle>
-        <ProfList />
-      </Accordion>
+      {depCode ? (
+        <Accordion w={{ sm: "100%", lg: "65%", xl: "60%" }} allowToggle>
+          <ProfList />
+        </Accordion>
+      ) : (
+        <Text fontFamily="Syne">{i18n.t("error_description")}</Text>
+      )}
     </Flex>
   );
 }

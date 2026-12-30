@@ -186,7 +186,7 @@ return (
         justifyContent="center"
         alignItems="center"
         fontFamily="Syne"
-        fontSize="20px"
+        fontSize="1.25rem"
         py={1}
         px={2}
         cursor="pointer"
@@ -251,7 +251,7 @@ return (
         bg={useColorModeValue("#f3f3f3", "black")}
       >
         <Flex px="15px" justifyContent="space-between" alignItems="center">
-          <ModalHeader py="15px" px="10px" fontWeight="600" fontSize="22px">
+          <ModalHeader py="15px" px="10px" fontWeight="600" fontSize="1.375rem">
             {i18n.t("orario")}
           </ModalHeader>
           <ModalCloseButton position="static" />

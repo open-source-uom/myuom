@@ -91,12 +91,18 @@ export default function Header() {
             justifyContent="space-between"
             w={{ sm: "100%", lg: "fit-content" }}
           >
-            <Image
-              src={myUOMLogo}
+            <Box
+              as="button"
               onClick={goToHomePage}
               cursor="pointer"
-              w={{ sm: "40px", xl: "60px" }}
-            />
+              aria-label={i18n.t("go_to_homepage")}
+            >
+              <Image
+                src={myUOMLogo}
+                alt="myUoM"
+                w={{ sm: "40px", xl: "60px" }}
+              />
+            </Box>
             <Box
               display={{ sm: "block", lg: "none" }}
               className={useColorModeValue("light-mode-svg", "dark-mode-svg")}
@@ -120,7 +126,7 @@ export default function Header() {
             gap={1}
           >
             <Heading
-              fontSize={{ sm: 32, lg: 34 }}
+              fontSize={{ sm: "2rem", lg: "2.125rem" }}
               color={useColorModeValue("black", "#f3f3f3")}
               fontWeight={500}
               fontFamily="Syne"

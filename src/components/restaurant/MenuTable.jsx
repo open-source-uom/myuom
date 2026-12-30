@@ -81,7 +81,7 @@ function MenuTable({ title, fullMenu, isActive, isLunch = true }) {
               w="100%"
               bg={isActive ? "#0050E00F" : "#0000000F"}
               _dark={{ bg: "#f3f3f30F" }}
-              fontSize={{ sm: 18, md: 20, lg: 22 }}
+              fontSize={{ sm: "1.125rem", md: "1.25rem", lg: "1.375rem" }}
               fontWeight="semibold"
             >
               {i18n.t(key)}
@@ -92,7 +92,7 @@ function MenuTable({ title, fullMenu, isActive, isLunch = true }) {
               py="8px"
               px="10px"
               w="100%"
-              fontSize={{ sm: 16, md: 18, lg: 20 }}
+              fontSize={{ sm: "1rem", md: "1.125rem", lg: "1.25rem" }}
             >
               <UnorderedList spacing={2}>
                 {Object.values(foodMenu[key]).map((dish, index) => (
@@ -109,7 +109,7 @@ function MenuTable({ title, fullMenu, isActive, isLunch = true }) {
         color={useColorModeValue(isActive ? "#0050E0" : "black", "#f3f3f3")}
         py={2}
         fontWeight="semibold"
-        fontSize="22px"
+        fontSize="1.375rem"
       >
         {i18n.t(activeMeal)}
       </Flex>

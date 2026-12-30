@@ -83,7 +83,7 @@ export default function ServicesCard({ srv }) {
           alignItems="center"
           justifyContent="center"
           fontWeight="bold"
-          fontSize={{ sm: 14, md: 16, lg: 18 }}
+          fontSize={{ sm: "0.875rem", md: "1rem", lg: "1.125rem" }}
         >
           {srv.title}
         </Text>

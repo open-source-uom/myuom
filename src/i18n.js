@@ -41,6 +41,7 @@ const resources = {
       //categories.js
       current_department: "Current Department: ",
       close: "Close",
+      student_portal: "Student Portal",
       eudoxus: "Eudoxus",
       initial_page: "Home",
       course_schedule: "Course Schedules",
@@ -108,6 +109,7 @@ const resources = {
       //categories.js
       current_department: "Έχεις επιλέξει: ",
       close: "Κλείσιμο",
+      student_portal: "Πύλη Φοιτητολογίου",
       eudoxus: "Εύδοξος",
       initial_page: "Αρχική",
       course_schedule: "Πρόγραμμα Μαθημάτων",

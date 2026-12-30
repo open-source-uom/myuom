@@ -11,7 +11,7 @@ export default function LibraryNotices() {
 
   return (
     <Flex direction="column" gap={3} w="100%" fontFamily="Syne">
-      <Text fontWeight="bold" fontSize={{ sm: 18, md: 20, lg: 22 }}>
+      <Text fontWeight="bold" fontSize={{ sm: "1.125rem", md: "1.25rem", lg: "1.375rem" }}>
         {i18n.t("library_hours_notices")}
       </Text>
       {library.notices.map((notice) => (

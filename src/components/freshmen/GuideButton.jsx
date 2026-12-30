@@ -13,7 +13,7 @@ const GuideButton = ({ text, guidePath, onClick }) => {
       paddingX={4}
     >
       <Heading
-        fontSize={{ sm: 16, md: 18, lg: 20 }}
+        fontSize={{ sm: "1rem", md: "1.125rem", lg: "1.25rem" }}
         w="100%"
         color={useColorModeValue("black", "#f3f3f3")}
         fontWeight="mormal"

@@ -100,7 +100,7 @@ export default function ProfList() {
   return (
     <VStack>
       {/* <input type="text" onChange={onTextChangeHandler} /> */}
-      <SecrCard data={secretary} lines={secretariat?.lines} key={secretary.tel} />
+      {secretary && <SecrCard data={secretary} lines={secretariat?.lines} key={secretary.tel} />}
       <InputGroup w="100%" mb="1rem">
         <InputLeftElement
           pointerEvents="none"
@@ -127,7 +127,7 @@ export default function ProfList() {
               alignSelf="start"
               fontFamily="Syne"
               fontWeight="bold"
-              fontSize={{ sm: 18, md: 20, lg: 22 }}
+              fontSize={{ sm: "1.125rem", md: "1.25rem", lg: "1.375rem" }}
               pt="0.5rem"
             >
               {rank}

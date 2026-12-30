@@ -100,7 +100,7 @@ export default function ProjectMembersCard({ data }) {
               alignItems="center"
               justifyContent="start"
               fontWeight="bold"
-              fontSize={{ sm: 14, md: 16, lg: 18 }}
+              fontSize={{ sm: "0.875rem", md: "1rem", lg: "1.125rem" }}
             >
               {data.name}
             </Text>
