@@ -100,7 +100,7 @@ export default function ProfList() {
   return (
     <VStack>
       {/* <input type="text" onChange={onTextChangeHandler} /> */}
-      <SecrCard data={secretary} lines={secretariat?.lines} key={secretary.tel} />
+      {secretary && <SecrCard data={secretary} lines={secretariat?.lines} key={secretary.tel} />}
       <InputGroup w="100%" mb="1rem">
         <InputLeftElement
           pointerEvents="none"
