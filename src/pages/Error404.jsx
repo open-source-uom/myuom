@@ -42,7 +42,7 @@ import { motion } from "framer-motion";
 import i18n from "../i18n";
 import ErrorIllustration from "../components/ErrorIllustration";
 import myUOMLogo from "../assets/myUOMLogo.png";
-import { ArrowForwardIcon, ExternalLinkIcon } from "@chakra-ui/icons";
+import { ArrowForwardIcon } from "@chakra-ui/icons";
 
 const MotionFlex = motion(Flex);
 
@@ -91,7 +91,7 @@ function Error404() {
             {i18n.t("page_not_found")}
           </Text>
           <Text color={secondaryTextColor} fontSize="md" mt={2} maxW="400px" mx="auto">
-            Oops! The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+            {i18n.t("page_not_found_text")}
           </Text>
         </Box>
 
@@ -111,20 +111,6 @@ function Error404() {
           >
             {i18n.t("go_to_homepage")}
           </Button>
-
-          <Flex gap={4} fontSize="sm" color={secondaryTextColor}>
-            <Button variant="link" color={secondaryTextColor} onClick={() => navigate('/library')}>
-              Library
-            </Button>
-            <Text>•</Text>
-            <Button variant="link" color={secondaryTextColor} onClick={() => navigate('/restaurant')}>
-              Restaurant
-            </Button>
-            <Text>•</Text>
-            <Button variant="link" color={secondaryTextColor} onClick={() => window.location.href = 'https://www.uom.gr/'}>
-              UoM Website <ExternalLinkIcon mx="2px" />
-            </Button>
-          </Flex>
         </VStack>
       </VStack>
     </MotionFlex>
